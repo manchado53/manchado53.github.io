@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Adrián Manchado</title>
+  <meta name="description" content="Things Adrián Manchado has built: computer vision, robot simulation, research and tools he uses.">
+  <meta property="og:title" content="Work · Adrián Manchado">
+  <meta property="og:description" content="Things Adrián Manchado has built: computer vision, robot simulation, research and tools he uses.">
+  <meta property="og:image" content="https://manchado53.github.io/images/adrian.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="logo" href="index.html">Adrián Manchado</a>
+      <nav aria-label="Pages">
+        <a href="all.html" class="nav-all">ALL Network</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="story.html">Story</a>
+        <a href="press.html">Press</a>
+        <a href="#elsewhere">Say hi</a>
+      </nav>
+      <button class="notes-toggle" type="button" aria-pressed="false" title="Show my notes on everything (or press N)">
+        <span class="dot"></span> ✎ show my notes
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="eyebrow">Work</div>
+        <h1 class="page-title">Things I've built</h1>
+        <p class="lede">Research, products people use every day, and the tools I run my life on.</p>
+      </div>
+    </section>
+
+    <section id="work" class="reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Projects</h2>
+          <div class="chips" role="group" aria-label="Filter work">
+            <button class="chip" type="button" data-kind="all">all</button>
+            <button class="chip" type="button" data-kind="research">research</button>
+            <button class="chip" type="button" data-kind="product">used by people</button>
+            <button class="chip" type="button" data-kind="soccer">soccer</button>
+            <button class="chip" type="button" data-kind="tools">tools I use</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <a class="card" data-kind="research soccer" data-note="with Tanner" href="https://arxiv.org/abs/2604.08722">
+            <div class="meta"><span>Research</span><span>2024–26</span></div>
+            <h3>My soccer team, seen by a computer</h3>
+            <p>Our coach had one camera and no budget. With my teammate Tanner, I built a pipeline that turns match video into player speed, distance, heatmaps and possession.</p>
+            <div class="result">3rd at NVIDIA's Rosie Challenge · paper on arXiv ↗</div>
+          </a>
+
+          <a class="card" data-kind="research" data-note="8 students" href="https://github.com/manchado53/revit-to-robot">
+            <div class="meta"><span>Research</span><span>2025–26</span></div>
+            <h3>A robot that knew the building before it opened</h3>
+            <p>I mentored eight students to turn the architects' model of MSOE's new Kern Center into a simulation, so a patrol robot could learn the halls in NVIDIA Isaac Sim first.</p>
+            <div class="result">Rosie Challenge finalist, Honorable Mention ↗</div>
+          </a>
+
+          <a class="card" data-kind="product" data-note="my brother helped" href="https://github.com/manchado53/intake-ai">
+            <div class="meta"><span>Build</span><span>2026</span></div>
+            <h3>Intake.ai</h3>
+            <p>Nursing homes guess how much residents eat. I built a camera station that measures it: a depth camera, a segmentation model and a Jetson. My brother helped build the kitchen rig.</p>
+            <div class="result">Code ↗</div>
+          </a>
+
+          <div class="card" data-kind="product" data-note="solo build">
+            <div class="meta"><span>Direct Supply</span><span>2025</span></div>
+            <h3>Fabrics.AI</h3>
+            <p>Designers spent hours hunting for fabric. I built visual search so they can find one by how it looks, if it's compliant and if it's in stock. By my estimate it saves 10,000+ hours a year.</p>
+          </div>
+
+          <a class="card" data-kind="product soccer" data-note="3 seasons" href="https://raider-stats.com">
+            <div class="meta"><span>Live</span><span>2023–26</span></div>
+            <h3>raider-stats.com</h3>
+            <p>What our team actually ran on. Coaches log practices, make lineups and track each player. 40+ users across three seasons.</p>
+            <div class="result">Visit ↗</div>
+          </a>
+
+          <div class="card" data-kind="research" data-note="theory + code">
+            <div class="meta"><span>Research</span><span>2025–26</span></div>
+            <h3>Consequentialism</h3>
+            <p>With Dr. Jeremy Kedziora: teach an agent to ask "what if I had done something else?" and learn most from the moments where the answer changes everything.</p>
+          </div>
+
+          <a class="card" data-kind="tools" data-note="it trades for me" href="https://github.com/manchado53/fantasybot-autopilot">
+            <div class="meta"><span>Tool I use</span><span>2026</span></div>
+            <h3>A bot runs my fantasy team</h3>
+            <p>A scheduled Claude agent reads the news and handles my ESPN lineup, waivers and trades.</p>
+            <div class="result">Code ↗</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="recognition" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Some nice things people gave me</h2></div>
+        <div class="awards">
+          <div>
+            <h3>School</h3>
+            <ul>
+              <li>Thomas W. Davis Student Leadership Award <small>2026</small></li>
+              <li>Commencement Class Respondent <small>2026</small></li>
+              <li>Created the course IDS 3901 as a University Innovation Fellow <small>2026</small></li>
+              <li>Dean's List, High Honors · 4.0 <small>2023–26</small></li>
+              <li>Tau Beta Pi · Chi Alpha Sigma <small>inductee</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Soccer</h3>
+            <ul>
+              <li>D3CA Region VIII Student-Athlete of the Year <small>2026</small></li>
+              <li>NACC Student-Athlete of the Year <small>2026</small></li>
+              <li>First Team Academic All-American <small>2025</small></li>
+              <li>MSOE Male Senior Scholar-Athlete of the Year <small>2026</small></li>
+              <li>Back-to-back conference titles, NCAA Tournament <small>2024 · 25</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Building</h3>
+            <ul>
+              <li>NVIDIA Rosie Supercomputer Challenge, 3rd <small>2025</small></li>
+              <li>Rosie Challenge finalist, Honorable Mention <small>2026</small></li>
+              <li>Hack4Health, 2nd place <small>2025</small></li>
+              <li>Two MICS Conference papers <small>2025 · 26</small></li>
+              <li>Y Combinator AI Startup School <small>2026</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="elsewhere" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Say hi</h2></div>
+        <p class="sayhi">I've sent hundreds of cold emails. Happy to get one.</p>
+        <div class="links">
+          <a href="mailto:adrimanca12@gmail.com" data-note="say hi">Email <span>→</span></a>
+          <a href="https://www.linkedin.com/in/adrian-manchado/" data-note="say hi">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/manchado53" data-note="say hi">GitHub <span>↗</span></a>
+          <a href="https://x.com/manchado__53" data-note="say hi">X <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Adrián Manchado · made by hand in Milwaukee</span>
+      <span>✎ Press N to see my notes.</span>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
