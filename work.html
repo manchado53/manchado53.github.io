@@ -39,58 +39,101 @@
       <div class="wrap">
         <div class="eyebrow">Work</div>
         <h1 class="page-title">Things I've built</h1>
-        <p class="lede">Research, products people use every day, and the tools I run my life on.</p>
+        <p class="lede">Research, products people use every day, and the tools I run my life on. The big ones first.</p>
+      </div>
+    </section>
+
+    <section class="chapters" style="border-top:0">
+      <div class="wrap">
+
+        <article class="chap reveal">
+          <div class="chap-text">
+            <div class="chap-num">research · 2024–26</div>
+            <h3>My soccer team, seen by a computer</h3>
+            <p>Our coach had one camera and no budget. With my teammate Tanner, I built a pipeline that finds every player, the ball and the referee in match video, then turns it into <b>speed, distance, heatmaps and possession</b>.</p>
+            <p>3rd at NVIDIA's Rosie Challenge. Paper at MICS and on <a href="https://arxiv.org/abs/2604.08722">arXiv</a>. <a href="https://github.com/manchado53/AI-Driven-Soccer-Analysis">Code on GitHub ↗</a></p>
+            <p class="aside">2,000+ people watched the demo →</p>
+          </div>
+          <figure class="video" data-note="press play">
+            <button class="yt" type="button" data-id="HKj34-95-PM" aria-label="Play: Soccer, seen by a computer">
+              <img src="https://i.ytimg.com/vi/HKj34-95-PM/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+            </button>
+            <figcaption><b>Soccer, seen by a computer</b> Players, ball and referee tracked, with a 2D heatmap</figcaption>
+          </figure>
+        </article>
+        <div class="figs reveal">
+          <figure class="snap"><img src="images/work/soccer-cv-yolo-detection.jpg" alt="Every player detected in a frame of match video" loading="lazy"><figcaption>step 1: find everyone</figcaption></figure>
+          <figure class="snap red-tape"><img src="images/work/soccer-cv-heatmap.jpg" alt="Heatmap of one player's movement on the MSOE field" loading="lazy"><figcaption>one player, one heatmap</figcaption></figure>
+          <figure class="snap"><img src="images/work/soccer-cv-zone-occupancy.jpg" alt="How much time each team spent in each zone of the field" loading="lazy"><figcaption>who owned which zone</figcaption></figure>
+        </div>
+
+        <article class="chap flip reveal">
+          <div class="chap-text">
+            <div class="chap-num">research · 2025–26</div>
+            <h3>A robot that knew the building before it opened</h3>
+            <p>MSOE was opening the Kern Center, 97,000 square feet. I led <b>eight students</b> to turn the architects' model into a simulation in NVIDIA Isaac Sim, so a patrol robot could learn the halls first.</p>
+            <p>A small vision model checks the building: <b>97% accurate in simulation, 93% on real photos</b>. Rosie Challenge finalist (5 of 27) and Honorable Mention. I'm first author on the MICS paper. <a href="https://github.com/manchado53/revit-to-robot">Code ↗</a></p>
+          </div>
+          <figure class="video" data-note="MSOE made this">
+            <button class="yt" type="button" data-id="CEd0eEXGTiU" aria-label="Play: Revit to Robot">
+              <img src="https://i.ytimg.com/vi/CEd0eEXGTiU/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="play" aria-hidden="true"></span>
+            </button>
+            <figcaption><b>Revit to Robot</b> Rosie Supercomputer Challenge 2026</figcaption>
+          </figure>
+        </article>
+        <div class="figs reveal">
+          <figure class="snap"><img src="images/work/kern-orbit.jpg" alt="The Kern Center building model" loading="lazy"><figcaption>the architects' model</figcaption></figure>
+          <figure class="snap red-tape"><img src="images/work/revit-to-robot-hero-patrol.gif" alt="A robot patrolling the simulated building" loading="lazy"><figcaption>robot on patrol, in sim</figcaption></figure>
+          <figure class="snap"><img src="images/work/isaac-sim.jpg" alt="The building inside NVIDIA Isaac Sim" loading="lazy"><figcaption>inside Isaac Sim</figcaption></figure>
+        </div>
+
+        <article class="chap reveal">
+          <div class="chap-text">
+            <div class="chap-num">soccer · 2023–26</div>
+            <h3>raider-stats.com</h3>
+            <p>What our team actually ran on. I built it with my teammate Jonny: coaches log practices, generate lineups and track each player. <b>40+ users across three seasons.</b></p>
+            <p><a href="https://raider-stats.com">Visit raider-stats.com ↗</a></p>
+          </div>
+          <div class="pile two">
+            <figure class="snap p1 red-tape"><img src="images/life/nacc-champs.jpg" alt="The MSOE team that used raider-stats" loading="lazy"><figcaption>the users</figcaption></figure>
+            <figure class="snap p2"><img src="images/life/raiders.jpg" alt="Adrián playing, #33" loading="lazy"><figcaption>also a user</figcaption></figure>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="work" class="reveal">
       <div class="wrap">
-        <div class="sec-head">
-          <h2>Projects</h2>
-          <div class="chips" role="group" aria-label="Filter work">
-            <button class="chip" type="button" data-kind="all">all</button>
-            <button class="chip" type="button" data-kind="research">research</button>
-            <button class="chip" type="button" data-kind="product">used by people</button>
-            <button class="chip" type="button" data-kind="soccer">soccer</button>
-            <button class="chip" type="button" data-kind="tools">tools I use</button>
-          </div>
-        </div>
-
+        <div class="sec-head"><h2>More things</h2></div>
         <div class="grid">
-          <a class="card" data-kind="research soccer" data-note="with Tanner" href="https://arxiv.org/abs/2604.08722">
-            <div class="meta"><span>Research</span><span>2024–26</span></div>
-            <h3>My soccer team, seen by a computer</h3>
-            <p>Our coach had one camera and no budget. With my teammate Tanner, I built a pipeline that turns match video into player speed, distance, heatmaps and possession.</p>
-            <div class="result">3rd at NVIDIA's Rosie Challenge · paper on arXiv ↗</div>
-          </a>
-
-          <a class="card" data-kind="research" data-note="8 students" href="https://github.com/manchado53/revit-to-robot">
-            <div class="meta"><span>Research</span><span>2025–26</span></div>
-            <h3>A robot that knew the building before it opened</h3>
-            <p>I mentored eight students to turn the architects' model of MSOE's new Kern Center into a simulation, so a patrol robot could learn the halls in NVIDIA Isaac Sim first.</p>
-            <div class="result">Rosie Challenge finalist, Honorable Mention ↗</div>
-          </a>
-
-          <div class="card" data-kind="product" data-note="solo build">
+          <div class="card" data-note="solo build">
             <div class="meta"><span>Direct Supply</span><span>2025</span></div>
             <h3>Fabrics.AI</h3>
             <p>Designers spent hours hunting for fabric. I built visual search so they can find one by how it looks, if it's compliant and if it's in stock. By my estimate it saves 10,000+ hours a year.</p>
           </div>
-
-          <a class="card" data-kind="product soccer" data-note="3 seasons" href="https://raider-stats.com">
-            <div class="meta"><span>Live</span><span>2023–26</span></div>
-            <h3>raider-stats.com</h3>
-            <p>What our team actually ran on. Coaches log practices, make lineups and track each player. 40+ users across three seasons.</p>
-            <div class="result">Visit ↗</div>
-          </a>
-
-          <div class="card" data-kind="research" data-note="theory + code">
+          <div class="card" data-note="theory + code">
             <div class="meta"><span>Research</span><span>2025–26</span></div>
             <h3>Consequentialism</h3>
             <p>With Dr. Jeremy Kedziora: teach an agent to ask "what if I had done something else?" and learn most from the moments where the answer changes everything.</p>
           </div>
-
-          <a class="card" data-kind="tools" data-note="it trades for me" href="https://github.com/manchado53/fantasybot-autopilot">
+          <div class="card" data-note="$2K">
+            <div class="meta"><span>Hackathon</span><span>Hack4Health</span></div>
+            <h3>Radiology reports, in plain words</h3>
+            <p>A tool that explains a patient's radiology report so they can actually understand it. 2nd place.</p>
+          </div>
+          <div class="card" data-note="3 years">
+            <div class="meta"><span>Hackathon</span><span>3×</span></div>
+            <h3>Hacksgiving, three times</h3>
+            <p>AI for good, building for Milwaukee nonprofits: Discovery World, the Domes and NextStep Clinic.</p>
+          </div>
+          <div class="card" data-note="12 sites">
+            <div class="meta"><span>New World Now</span><span>2024</span></div>
+            <h3>My first internship</h3>
+            <p>A training-attendance app that runs 12 client-branded sites from one codebase. Angular, C# and SQL.</p>
+          </div>
+          <a class="card" data-note="it trades for me" href="https://github.com/manchado53/fantasybot-autopilot">
             <div class="meta"><span>Tool I use</span><span>2026</span></div>
             <h3>A bot runs my fantasy team</h3>
             <p>A scheduled Claude agent reads the news and handles my ESPN lineup, waivers and trades.</p>
@@ -103,6 +146,7 @@
     <section id="recognition" class="reveal">
       <div class="wrap">
         <div class="sec-head"><h2>Some nice things people gave me</h2></div>
+        <figure class="snap float-snap" style="width:min(260px,40%)"><img src="images/life/davis-award.jpg" alt="Adrián receiving the Thomas W. Davis award" loading="lazy"><figcaption>1 of ~2,800</figcaption></figure>
         <div class="awards">
           <div>
             <h3>School</h3>
@@ -150,6 +194,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
 
