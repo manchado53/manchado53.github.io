@@ -702,3 +702,44 @@ footer .wrap { flex-wrap: wrap; align-items: center; }
 .stack { display: flex; flex-direction: column; align-items: center; gap: 26px; }
 .stack-snap { width: min(260px, 70%); transform: rotate(3deg); }
 .stack-snap img { aspect-ratio: 3/4; object-fit: cover; object-position: 50% 25%; }
+
+/* story route on a real map */
+.route-wrap.has-map { margin-top: 28px; }
+.route-wrap.has-map .route { border-radius: 14px; background: #dde3e0; }
+.route .land { fill: #f7f3ea; stroke: #bdb39d; stroke-width: 1; stroke-linejoin: round; }
+.route .grat { fill: none; stroke: rgba(30,25,15,.06); stroke-width: 1; }
+.route-wrap.has-map .rt-ghost { stroke: rgba(30,25,15,.18); stroke-dasharray: 2 6; }
+.route-wrap.has-map .route text:not(.sea):not(.tiny) { paint-order: stroke; stroke: #f6f2e9; stroke-width: 6px; stroke-linejoin: round; }
+.route-wrap.has-map .tiny { paint-order: stroke; stroke: #f6f2e9; stroke-width: 4px; }
+.route-wrap.has-map .sea { fill: #8c8472; font-size: 14px; }
+.route-wrap.has-map .stop { margin: -150px 0 0 -48px; right: auto; }
+.route-wrap.has-map .stop.from { --r: 5deg; }
+.route-wrap.has-map .stop.to { --r: -5deg; }
+.route-wrap.has-map .replay { right: 14px; bottom: 10px; }
+@media (max-width: 640px) {
+  .route-wrap.has-map .stop { margin: -96px 0 0 -29px; }
+  .route-wrap.has-map .route text:not(.sea):not(.tiny) { font-size: 30px; }
+}
+
+/* newspaper clipping: Stritch closes */
+.news-clip { display: block; width: min(340px, 92%); background: #fbf8f1; color: var(--ink); text-decoration: none; padding: 16px 18px 14px; border: 1px solid #d9d1bf; box-shadow: 0 8px 20px rgba(0,0,0,.10); transform: rotate(-2deg); transition: transform .25s;
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(0,0,0,.025) 23px 24px); clip-path: polygon(0 2%, 4% 0, 30% 1.5%, 55% 0, 80% 1.2%, 100% 0, 99% 50%, 100% 98%, 70% 100%, 45% 98.5%, 20% 100%, 0 98%); }
+.news-clip:hover { transform: rotate(0deg) scale(1.02); }
+.nc-src { display: block; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 8px; }
+.nc-head { display: block; font: 400 26px/1.08 var(--serif, 'Instrument Serif', serif); }
+.nc-sub { display: block; margin-top: 8px; font-size: 14px; color: var(--red); }
+
+/* the cold email, with a pile of copies behind it */
+.mail-card { position: relative; margin: 0; width: min(420px, 96%); background: #fff; border-radius: 10px; border: 1px solid #e2ddd2; font: 14px/1.5 Arial, Helvetica, sans-serif; color: #202124; text-align: left;
+  box-shadow: 6px 6px 0 -1px #fff, 6px 6px 0 0 #e2ddd2, 12px 12px 0 -1px #fff, 12px 12px 0 0 #e2ddd2, 18px 18px 0 -1px #fff, 18px 18px 0 0 #e2ddd2, 0 18px 40px rgba(0,0,0,.12); transform: rotate(1.2deg); }
+.mc-bar { display: flex; gap: 6px; align-items: center; padding: 9px 12px; border-bottom: 1px solid #eee; }
+.mc-bar span { width: 10px; height: 10px; border-radius: 50%; background: #e5e1d8; }
+.mc-bar b { margin-left: auto; font: 500 11px var(--mono); color: #888; }
+.mc-head { padding: 12px 16px 6px; }
+.mc-subj { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.mc-meta { font-size: 12px; color: #5f6368; margin-top: 4px; }
+.mc-body { padding: 4px 16px 14px; font-size: 13px; }
+.mc-body p { margin: 0 0 9px; }
+.mc-body a { color: #1a0dab; word-break: break-all; }
+.mail-card figcaption { position: absolute; left: 6px; bottom: -40px; font: 600 18px var(--hand); color: var(--red); transform: rotate(-2deg); white-space: nowrap; }
+.stack .emails { margin-top: 30px !important; }

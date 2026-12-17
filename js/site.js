@@ -252,12 +252,16 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
 })();
 
-/* story route: draw the line, fly the plane, land the photos */
+/* story route: a real map (loaded from a CDN), a great-circle line that draws itself,
+   a plane that flies it, and photos that land at each end. Falls back to the plain arc. */
 (function () {
   var w = document.getElementById('route');
   if (!w) return;
-  var fly = w.querySelector('#fly'), btn = w.querySelector('.replay'), t;
+  var svg = w.querySelector('svg.route'), fly = w.querySelector('#fly'), btn = w.querySelector('.replay'), t;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var CUBAS = [-3.83, 40.19], SAHUGO = [-6.69, 40.37], MKE = [-87.91, 43.04];
+
   function go() {
     if (still) { w.classList.add('go', 'landed'); return; }
     w.classList.remove('go', 'landed'); void w.offsetWidth; clearTimeout(t);
@@ -265,9 +269,69 @@
     if (fly && fly.beginElement) fly.beginElement();
     t = setTimeout(function () { w.classList.add('landed'); }, 3200);
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .4 });
-    io.observe(w);
-  } else go();
+  function start() {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .4 });
+      io.observe(w);
+    } else go();
+  }
   if (btn) btn.addEventListener('click', go);
+
+  function load(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.insertBefore(e, parent.firstChild);
+    return e;
+  }
+  function set(sel, attrs) { var e = svg.querySelector(sel); if (e) for (var k in attrs) e.setAttribute(k, attrs[k]); }
+
+  function buildMap(world) {
+    var W = 1000, H = 460;
+    var proj = d3.geoMercator().fitExtent([[0, 0], [W, H]],
+      { type: 'MultiPoint', coordinates: [[-99, 25], [7, 25], [-99, 57], [7, 57]] });
+    var path = d3.geoPath(proj);
+    var land = topojson.feature(world, world.objects.land);
+    var arc = path({ type: 'LineString', coordinates: [CUBAS, MKE] });
+    var km = Math.round(d3.geoDistance(CUBAS, MKE) * 6371 / 100) * 100;
+    var P = function (c) { return proj(c); };
+    var a = P(CUBAS), s = P(SAHUGO), b = P(MKE), sea = P([-42, 33]);
+
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    w.classList.add('has-map');
+    var defs = svg.querySelector('defs');
+    el('rect', { width: W, height: H }, el('clipPath', { id: 'rt-clip' }, defs));
+    var g = el('g', { class: 'map', 'clip-path': 'url(#rt-clip)' });
+    svg.insertBefore(g, defs.nextSibling);
+    el('path', { class: 'land', d: path(land) }, g);
+    el('path', { class: 'grat', d: path(d3.geoGraticule().step([10, 10])()) }, g);
+
+    ['.rt-draw', '.rt-ghost', '.dash'].forEach(function (q) { set(q, { d: arc }); });
+    if (fly) fly.setAttribute('path', arc);
+    set('.c-from', { cx: a[0], cy: a[1] }); set('.c-to', { cx: b[0], cy: b[1] }); set('.ping', { cx: b[0], cy: b[1] });
+    set('.c-sah', { cx: s[0], cy: s[1] });
+    set('.t-from', { x: a[0] - 4, y: a[1] + 40, 'text-anchor': 'end' });
+    set('.t-to', { x: b[0], y: b[1] + 40, 'text-anchor': 'middle' });
+    set('.t-sah', { x: s[0] - 10, y: s[1] - 14, 'text-anchor': 'end' });
+    set('.sea', { x: sea[0], y: sea[1], 'text-anchor': 'middle' });
+    var seaT = svg.querySelector('.sea'); if (seaT) seaT.textContent = 'A T L A N T I C  ·  ' + km.toLocaleString('en-US') + ' km';
+
+    var from = w.querySelector('.stop.from'), to = w.querySelector('.stop.to');
+    if (from) { from.style.left = (a[0] / W * 100) + '%'; from.style.top = (a[1] / H * 100) + '%'; }
+    if (to) { to.style.left = (b[0] / W * 100) + '%'; to.style.top = (b[1] / H * 100) + '%'; }
+  }
+
+  var CDN = 'https://cdn.jsdelivr.net/npm/';
+  load(CDN + 'd3-array@3/dist/d3-array.min.js')
+    .then(function () { return load(CDN + 'd3-geo@3/dist/d3-geo.min.js'); })
+    .then(function () { return load(CDN + 'topojson-client@3/dist/topojson-client.min.js'); })
+    .then(function () { return fetch(CDN + 'world-atlas@2/land-110m.json'); })
+    .then(function (r) { return r.json(); })
+    .then(buildMap)
+    .catch(function () { /* keep the plain arc */ })
+    .then(start);
 })();
