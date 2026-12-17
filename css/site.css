@@ -699,3 +699,6 @@ footer .wrap { flex-wrap: wrap; align-items: center; }
 .social a.txt { font: 700 11px var(--mono); letter-spacing: .04em; }
 .social a:hover, .social a:focus-visible { background: var(--red); color: #fff; border-color: var(--red); transform: translateY(-3px) rotate(-4deg); }
 .allx .social a:hover, .allx .social a:focus-visible { background: #22d3ee; color: #111113; border-color: #22d3ee; }
+.stack { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.stack-snap { width: min(260px, 70%); transform: rotate(3deg); }
+.stack-snap img { aspect-ratio: 3/4; object-fit: cover; object-position: 50% 25%; }
