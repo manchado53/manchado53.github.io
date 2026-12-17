@@ -756,3 +756,54 @@ footer .wrap { flex-wrap: wrap; align-items: center; }
   .chap:has(> .stack) { align-items: start; }
   .chap:has(> .stack) > .chap-text { position: sticky; top: 110px; }
 }
+
+/* ---------- ALL page motion, borrowed from all-ai-network.org ---------- */
+
+/* mono eyebrow label with a short line in front: "── THE MODEL" */
+.allx .lbl { font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: #67e8f9; margin: 0 0 14px; display: flex; align-items: center; gap: 12px; }
+.allx .lbl::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--grad); }
+
+/* typed headline with a blinking caret */
+.allx .caret { display: inline-block; width: .08em; height: .9em; margin-left: .06em; vertical-align: -.06em; background: #22d3ee; box-shadow: 0 0 12px #22d3ee; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* how it works: glowing numbered dots joined by a line that draws in */
+.allx .steps-line { padding-top: 70px; }
+.allx .steps-line li { position: relative; }
+.allx .steps-line li > b { position: absolute; top: -70px; left: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 600 17px/1 var(--mono); color: #0b0b0d; -webkit-text-fill-color: #0b0b0d; background: var(--c); box-shadow: 0 0 0 4px rgba(255,255,255,.06), 0 0 24px var(--c); transform: scale(.4); opacity: 0; transition: transform .5s cubic-bezier(.2,1.4,.4,1) var(--d), opacity .3s var(--d); }
+.allx .steps-line li:nth-child(1) { --c: #22d3ee; --d: .1s; }
+.allx .steps-line li:nth-child(2) { --c: #a855f7; --d: .7s; }
+.allx .steps-line li:nth-child(3) { --c: #ec4899; --d: 1.3s; }
+.allx .steps-line li:not(:last-child)::after { content: ""; position: absolute; top: -48px; left: 54px; width: calc(100% + 28px - 62px); height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--c), var(--c2)); transform: scaleX(0); transform-origin: left; transition: transform .6s ease calc(var(--d) + .15s); }
+.allx .steps-line li:nth-child(1) { --c2: #a855f7; }
+.allx .steps-line li:nth-child(2) { --c2: #ec4899; }
+.allx .in .steps-line li > b { transform: none; opacity: 1; }
+.allx .in .steps-line li::after { transform: scaleX(1); }
+@media (max-width: 900px) { .allx .steps-line { padding-top: 0; } .allx .steps-line li { margin-top: 70px; } .allx .steps-line li::after { display: none; } }
+
+/* photo strip that slides on its own; hover pauses it */
+.allx .strip { overflow: hidden; margin-top: 44px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.allx .strip-track { display: flex; width: max-content; animation: strip 70s linear infinite; }
+.allx .strip:hover .strip-track, .allx .strip:focus-within .strip-track { animation-play-state: paused; }
+.allx .strip .snap { flex: none; width: 340px; margin: 0 22px 0 0; transform: none; cursor: zoom-in; }
+.allx .strip .snap img { width: 100%; height: 230px; object-fit: cover; }
+@keyframes strip { to { transform: translateX(-50%); } }
+
+/* scroll rail on the left: dots light up as you pass each section */
+.rail { display: none; }
+@media (min-width: 1240px) {
+  .allx .rail { display: block; position: fixed; left: 28px; top: 110px; bottom: 90px; width: 14px; z-index: 40; }
+  .allx .rail::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.1); border-radius: 2px; }
+  .allx .rail-fill { position: absolute; left: 6px; top: 0; width: 2px; height: 0; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #a855f7, #ec4899); }
+  .allx .rail a { position: absolute; left: 0; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #2a2a30; border: 2px solid #111113; transition: background .3s, box-shadow .3s, transform .3s; }
+  .allx .rail a.on { background: #22d3ee; box-shadow: 0 0 0 4px rgba(34,211,238,.18), 0 0 14px #22d3ee; transform: scale(1.15); }
+  .allx .rail a span { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); white-space: nowrap; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #67e8f9; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .allx .rail a:hover span, .allx .rail a:focus-visible span { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .allx .caret { animation: none; }
+  .allx .steps-line li > b, .allx .steps-line li::after { transition: none; transform: none; opacity: 1; }
+  .allx .strip { overflow-x: auto; }
+  .allx .strip-track { animation: none; }
+}
