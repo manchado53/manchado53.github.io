@@ -1,76 +1,113 @@
-// Small, dependency-free interactions: detection boxes, vision mode, work filter,
-// a count-up, and reveal-on-scroll.
+// Small, dependency-free interactions: handwritten notes, the notes toggle, a pitch
+// you can pass the ball on, work filters, a count-up, and reveal-on-scroll.
 (function () {
   "use strict";
 
-  // 1. Give every [data-det] element a detection box with a label + a stable "confidence".
-  function confidence(text) {
-    let h = 0;
-    for (const c of text) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return (0.86 + (h % 13) / 100).toFixed(2);
+  // 1. Every [data-note] element gets a hand-drawn marker box and a handwritten note.
+  // The box path wobbles a little so it looks drawn, not generated.
+  function wobble(seed) {
+    let h = seed;
+    const r = function () { h = (h * 9301 + 49297) % 233280; return (h / 233280) * 2 - 1; };
+    const j = function (v) { return (v + r() * 1.4).toFixed(1); };
+    return "M" + j(2) + "," + j(4) +
+      " C" + j(30) + "," + j(1) + " " + j(70) + "," + j(4) + " " + j(98) + "," + j(2) +
+      " C" + j(99) + "," + j(30) + " " + j(97) + "," + j(70) + " " + j(98) + "," + j(97) +
+      " C" + j(70) + "," + j(99) + " " + j(30) + "," + j(96) + " " + j(3) + "," + j(98) +
+      " C" + j(1) + "," + j(70) + " " + j(3) + "," + j(30) + " " + j(1) + "," + j(7);
   }
-  document.querySelectorAll("[data-det]").forEach(function (el) {
-    const label = el.getAttribute("data-det");
-    const box = document.createElement("span");
-    box.className = "det-box";
-    box.setAttribute("aria-hidden", "true");
-    box.setAttribute("data-label", label + " " + confidence(label));
-    box.innerHTML = "<i></i><i></i><i></i><i></i>";
-    el.appendChild(box);
+  document.querySelectorAll("[data-note]").forEach(function (el, i) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "mark");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", wobble(i * 7919 + 13));
+    svg.appendChild(path);
+    const note = document.createElement("span");
+    note.className = "note";
+    note.setAttribute("aria-hidden", "true");
+    note.textContent = el.getAttribute("data-note");
+    el.appendChild(svg);
+    el.appendChild(note);
   });
 
-  // The portrait "detects" Adrian a moment after load.
+  // Tapping my photo writes a different note each time.
   const portrait = document.querySelector(".portrait");
-  // Tapping the photo re-runs the "detector", which finds something new each time.
-  const finds = [
-    "person 0.99",
-    "defender #33 0.97",
-    "from madrid 0.99",
-    "first-gen 1.00",
-    "drafting a cold email 0.94",
-    "big brother 0.98",
-    "coffee needed 0.91",
+  const facts = [
+    "#33 · captain",
+    "from Madrid",
+    "first in my family at college",
+    "probably drafting a cold email",
+    "big brother",
+    "4.0, somehow",
+    "¡hola!",
   ];
-  let findIx = 0;
+  let factIx = 0;
   if (portrait) {
-    const pbox = portrait.querySelector(".det-box");
-    pbox.setAttribute("data-label", finds[0]);
-    setTimeout(function () { portrait.classList.add("found"); }, 900);
+    const pnote = portrait.querySelector(".note");
+    setTimeout(function () { portrait.classList.add("on"); }, 700);
     portrait.querySelector(".portrait-btn").addEventListener("click", function () {
-      findIx = (findIx + 1) % finds.length;
-      portrait.classList.remove("found");
+      factIx = (factIx + 1) % facts.length;
       portrait.classList.add("rescan");
       setTimeout(function () {
-        pbox.setAttribute("data-label", finds[findIx]);
+        pnote.textContent = facts[factIx];
         portrait.classList.remove("rescan");
-        portrait.classList.add("found");
-      }, 260);
+      }, 120);
     });
   }
 
-  // 2. Vision mode: button or the "v" key shows every box at once + a crosshair readout.
-  const toggle = document.querySelector(".vision-toggle");
-  const cross = document.querySelector(".crosshair");
-  function setVision(on) {
-    document.body.classList.toggle("vision", on);
+  // 2. "Show my notes": the button (or N) shows every note at once.
+  const toggle = document.querySelector(".notes-toggle");
+  function setNotes(on) {
+    document.body.classList.toggle("notes", on);
     toggle.setAttribute("aria-pressed", String(on));
+    toggle.lastChild.textContent = on ? " ✎ hide my notes" : " ✎ show my notes";
   }
   toggle.addEventListener("click", function () {
-    setVision(!document.body.classList.contains("vision"));
+    setNotes(!document.body.classList.contains("notes"));
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key.toLowerCase() !== "v" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key.toLowerCase() !== "n" || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/input|textarea|select/i.test(e.target.tagName)) return;
-    setVision(!document.body.classList.contains("vision"));
-  });
-  document.addEventListener("mousemove", function (e) {
-    if (!document.body.classList.contains("vision")) return;
-    cross.style.left = e.clientX + "px";
-    cross.style.top = e.clientY + "px";
-    cross.textContent = "x " + e.pageX + "  y " + Math.round(e.pageY);
+    setNotes(!document.body.classList.contains("notes"));
   });
 
-  // 3. Work filter chips.
+  // 3. The hero is a pitch. Click anywhere on it and the ball is passed there,
+  // with a dashed pass line, the way a coach draws it.
+  const hero = document.querySelector(".hero");
+  const ball = document.querySelector(".ball");
+  const passLine = document.querySelector(".pass-line");
+  const hint = document.querySelector(".pitch-hint");
+  if (hero && ball) {
+    let bx = 0, by = 0, spin = 0, fade;
+    function place(x, y) {
+      ball.style.transform = "translate(" + (x - 11) + "px," + (y - 11) + "px)";
+    }
+    function home() {
+      const r = hero.getBoundingClientRect();
+      bx = r.width / 2; by = r.height / 2; place(bx, by);
+    }
+    ball.style.transition = "none"; home();
+    requestAnimationFrame(function () { ball.style.transition = ""; });
+    window.addEventListener("resize", home);
+    hero.addEventListener("click", function (e) {
+      if (e.target.closest("a, button, .portrait, .now, p, h1")) return;
+      const r = hero.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const mx = (bx + x) / 2, my = (by + y) / 2 - Math.min(80, Math.hypot(x - bx, y - by) / 4);
+      passLine.setAttribute("d", "M" + bx + "," + by + " Q" + mx + "," + my + " " + x + "," + y);
+      passLine.classList.add("show");
+      clearTimeout(fade);
+      fade = setTimeout(function () { passLine.classList.remove("show"); }, 1400);
+      spin += (x > bx ? 1 : -1) * Math.hypot(x - bx, y - by) * 1.2;
+      ball.querySelector("svg").style.transform = "rotate(" + spin + "deg)";
+      bx = x; by = y; place(x, y);
+      if (hint) hint.innerHTML = "nice pass. <b>again?</b>";
+    });
+  }
+
+  // 4. Work filter chips.
   const chips = document.querySelectorAll(".chip");
   const cards = document.querySelectorAll(".card[data-kind]");
   const count = document.querySelector("#work-count");
@@ -91,7 +128,7 @@
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 4. Count-up for the "400 emails" number when it scrolls into view.
+  // 5. Count-up for the "400 emails" number when it scrolls into view.
   const big = document.querySelector("[data-count]");
   function countUp(el) {
     const target = Number(el.dataset.count);
@@ -104,7 +141,7 @@
     })(start);
   }
 
-  // 5. Reveal sections as they scroll in.
+  // 6. Reveal sections as they scroll in.
   const io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
@@ -140,4 +177,52 @@
     down = false; strip.classList.remove("dragging");
   });
   strip.addEventListener("click", function (e) { if (moved) e.preventDefault(); }, true);
+})();
+
+// ALL Network: the growth slider, share buttons, and click-to-load YouTube players.
+(function () {
+  "use strict";
+  // Real numbers and goals from all-ai-network.org.
+  const steps = [
+    { n: "1", what: "club, 20 students at MSOE (2022)" },
+    { n: "34", what: "campuses in 4 states (2027 goal)" },
+    { n: "100", what: "campuses in 15 states (2028 goal)" },
+    { n: "600", what: "campuses across the country (2031 goal)" },
+  ];
+  const range = document.getElementById("grow-year");
+  const num = document.getElementById("grow-n");
+  const what = document.getElementById("grow-what");
+  if (range) {
+    const show = function () { const s = steps[Number(range.value)]; num.textContent = s.n; what.textContent = s.what; };
+    range.addEventListener("input", show);
+    show();
+  }
+
+  const url = "https://all-ai-network.org";
+  const copy = document.getElementById("share-copy");
+  if (copy) copy.addEventListener("click", function () {
+    navigator.clipboard.writeText(url).then(function () {
+      copy.textContent = "Copied ✓";
+      setTimeout(function () { copy.textContent = "Copy link"; }, 1800);
+    });
+  });
+  const native = document.getElementById("share-native");
+  if (native && navigator.share) {
+    native.hidden = false;
+    native.addEventListener("click", function () {
+      navigator.share({ title: "ALL Applied AI Network", text: "Every student, at every school, should get to build real things with AI.", url: url }).catch(function () {});
+    });
+  }
+
+  // Videos only load YouTube when someone presses play (faster page, no tracking before).
+  document.querySelectorAll(".yt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("aria-label");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.replaceChildren(f);
+    }, { once: true });
+  });
 })();
