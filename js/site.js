@@ -226,3 +226,28 @@
     }, { once: true });
   });
 })();
+
+/* lightbox: click any taped photo to see it big; Esc or click to close */
+(function () {
+  var snaps = document.querySelectorAll('.snap');
+  if (!snaps.length) return;
+  var lb = document.createElement('div');
+  lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo');
+  lb.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button type="button">close ✕</button>';
+  document.body.appendChild(lb);
+  var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), btn = lb.querySelector('button'), last = null;
+  function open(s) {
+    var i = s.querySelector('img'); if (!i) return;
+    last = s; img.src = i.currentSrc || i.src; img.alt = i.alt;
+    var c = s.querySelector('figcaption'); cap.textContent = c ? c.textContent : '';
+    lb.classList.add('open'); btn.focus();
+  }
+  function close() { lb.classList.remove('open'); if (last) last.focus(); }
+  snaps.forEach(function (s) {
+    if (!s.hasAttribute('tabindex')) s.setAttribute('tabindex', '0');
+    s.addEventListener('click', function () { open(s); });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(s); } });
+  });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
