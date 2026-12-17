@@ -120,3 +120,24 @@
 
   document.querySelector("#year").textContent = new Date().getFullYear();
 })();
+
+// Drag the photo strip sideways with the mouse (touch already scrolls natively).
+(function () {
+  const strip = document.querySelector(".strip");
+  if (!strip) return;
+  let down = false, startX = 0, startLeft = 0, moved = false;
+  strip.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse") return;
+    down = true; moved = false; startX = e.clientX; startLeft = strip.scrollLeft;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 4) { moved = true; strip.classList.add("dragging"); }
+    strip.scrollLeft = startLeft - dx;
+  });
+  window.addEventListener("pointerup", function () {
+    down = false; strip.classList.remove("dragging");
+  });
+  strip.addEventListener("click", function (e) { if (moved) e.preventDefault(); }, true);
+})();
