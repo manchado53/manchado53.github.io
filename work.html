@@ -120,20 +120,68 @@
       </div>
     </section>
 
+    <section id="jobs" class="chapters reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Jobs and research</h2><span class="count">the day-to-day</span></div>
+
+        <article class="chap">
+          <div class="chap-text">
+            <div class="chap-num">Direct Supply · 2025 to now</div>
+            <h3>Finding a fabric by how it looks</h3>
+            <p>I started at Direct Supply as an applied AI intern in January 2025 and joined full time as an AI engineer in June 2026. They make products and technology for senior living.</p>
+            <p>My first big project was <b>Fabrics.AI</b>. Interior designers were spending hours hunting for the right fabric. I sat with them to see how they actually search, then built a tool where you start from a picture and get back fabrics that look like it, already filtered to the ones that meet code and are in stock.</p>
+            <p>By my own estimate it saves the design team about 10,000 hours a year.</p>
+            <p class="aside">the code belongs to Direct Supply, so this is a drawing, not a screenshot.</p>
+          </div>
+          <figure class="snap red-tape ds-snap"><img src="images/life/ds-intern.jpg" alt="Adrián outside the Direct Supply Innovation and Technology Center" loading="lazy"><figcaption>first week, 2025</figcaption></figure>
+        </article>
+        <figure class="pipeline" aria-label="How Fabrics.AI works: a fabric photo becomes an embedding, a vector search finds look-alikes, filters keep the compliant ones in stock, and the designer picks">
+          <ol>
+            <li><span class="pn">1</span><b>a fabric photo</b><small>or one the designer likes</small></li>
+            <li><span class="pn">2</span><b>turned into numbers</b><small>CLIP embeds the image; GPT-4 Vision tags color and pattern</small></li>
+            <li><span class="pn">3</span><b>closest matches</b><small>vector search in Postgres + pgvector</small></li>
+            <li><span class="pn">4</span><b>only the usable ones</b><small><em>meets code</em> <em>in stock</em> <em>in budget</em></small></li>
+            <li><span class="pn">5</span><b>the designer picks</b><small>seconds instead of an afternoon</small></li>
+          </ol>
+        </figure>
+
+        <article class="chap flip">
+          <div class="chap-text">
+            <div class="chap-num">research · 2025 to now</div>
+            <h3>Which moments mattered?</h3>
+            <p>Undergraduate research with <b>Dr. Jeremy Kedziora</b>, in reinforcement learning, where an agent learns by trial and error.</p>
+            <p>Look back at any game and a few moments decided it. Most moves barely matter. Our idea: at each step, ask <em>"if I had done something else here, how different would my future be?"</em> The agent replays alternatives, measures how far apart the outcomes land, and then practices the moments where that gap is big.</p>
+            <p>The paper, <b>"Consequentialism: Counterfactual Sampling to Speed Learning"</b>, is still in progress, so no results here yet. The toy next to it shows the idea.</p>
+          </div>
+          <figure class="cce" aria-label="Interactive toy: a frozen lake grid where each square is shaded by how much the choice there changes the chance of reaching the goal">
+            <div class="cce-grid" role="img" aria-label="Frozen lake grid"></div>
+            <div class="cce-read" aria-live="polite">Hover a square.</div>
+            <label class="cce-slip">ice <input type="range" min="0" max="30" value="10" step="1" aria-label="How slippery the ice is"> <output>10%</output> slippery</label>
+            <figcaption>A toy I made for this page, not data from the paper. Darker red = the choice there matters more. ✕ = a hole.</figcaption>
+          </figure>
+        </article>
+
+        <article class="chap">
+          <div class="chap-text">
+            <div class="chap-num">New World Now · summer 2024</div>
+            <h3>My first internship</h3>
+            <p>A software internship at a Milwaukee company that builds apps for its clients. We rebuilt an app that tracks training attendance, so childcare providers can stay compliant with their training rules.</p>
+            <p>One codebase runs <b>12 sites</b>, each with its own client's look. Angular and TypeScript on the front, C# and SQL behind it, in two-week sprints.</p>
+            <p>I also got to present the app to clients at a regional conference ahead of its national rollout, and started a "question of the week" to get the team talking.</p>
+          </div>
+          <figure class="sites" aria-label="Twelve differently colored copies of the same site, all from one codebase">
+            <img class="nwn-logo" src="images/Logo-new-world.jpg" alt="New World logo" loading="lazy">
+            <div class="site-grid"><span class="site" style="--h:210"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:350"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:25"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:140"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:280"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:45"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:190"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:330"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:100"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:0"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:260"><i></i><b></b><b></b><b></b></span><span class="site" style="--h:160"><i></i><b></b><b></b><b></b></span></div>
+            <figcaption>one codebase, twelve looks</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
     <section id="work" class="reveal">
       <div class="wrap">
         <div class="sec-head"><h2>More things</h2></div>
         <div class="grid">
-          <div class="card" data-note="solo build">
-            <div class="meta"><span>Direct Supply</span><span>2025</span></div>
-            <h3>Fabrics.AI</h3>
-            <p>Designers spent hours hunting for fabric. I built visual search so they can find one by how it looks, if it's compliant and if it's in stock. By my estimate it saves 10,000+ hours a year.</p>
-          </div>
-          <div class="card" data-note="theory + code">
-            <div class="meta"><span>Research</span><span>2025–26</span></div>
-            <h3>Consequentialism</h3>
-            <p>With Dr. Jeremy Kedziora: teach an agent to ask "what if I had done something else?" and learn most from the moments where the answer changes everything.</p>
-          </div>
           <div class="card" data-note="$2K">
             <div class="meta"><span>Hackathon</span><span>Hack4Health</span></div>
             <h3>Radiology reports, in plain words</h3>
@@ -143,11 +191,6 @@
             <div class="meta"><span>Hackathon</span><span>3×</span></div>
             <h3>Hacksgiving, three times</h3>
             <p>AI for good, building for Milwaukee nonprofits: Discovery World, the Domes and NextStep Clinic.</p>
-          </div>
-          <div class="card" data-note="12 sites">
-            <div class="meta"><span>New World Now</span><span>2024</span></div>
-            <h3>My first internship</h3>
-            <p>A training-attendance app that runs 12 client-branded sites from one codebase. Angular, C# and SQL.</p>
           </div>
           <a class="card" data-note="it trades for me" href="https://github.com/manchado53/fantasybot-autopilot">
             <div class="meta"><span>Tool I use</span><span>2026</span></div>
@@ -224,5 +267,6 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/work.js"></script>
 </body>
 </html>
