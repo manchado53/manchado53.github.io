@@ -1,477 +1,279 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Adrian Manchado - AI & ML Engineer</title>
-	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-	<link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="libs/font-awesome/css/font-awesome.min.css">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/styles.css" rel="stylesheet">
-    <link href="css/modern-styles.css" rel="stylesheet">
-    <link href="css/tabbed-layout.css" rel="stylesheet">
-    <link href="css/soccer-coding-theme.css" rel="stylesheet">
-    <link href="css/soccer-game.css" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrián Manchado</title>
+  <meta name="description" content="Adrián Manchado. Grew up outside Madrid, came to the US at 18 to play soccer, stayed to build AI.">
+  <meta property="og:title" content="Adrián Manchado">
+  <meta property="og:description" content="Grew up outside Madrid, came to the US at 18 to play soccer, stayed to build AI.">
+  <meta property="og:image" content="https://manchado53.github.io/images/adrian.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
 </head>
-
 <body>
-    <div id="mobile-menu-open" class="shadow-large">
-        <i class="fa fa-bars" aria-hidden="true"></i>
+  <div class="crosshair" aria-hidden="true"></div>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="mark" href="#top">Adrián Manchado</a>
+      <nav aria-label="Sections">
+        <a href="#photos">Photos</a>
+        <a href="#work">Work</a>
+        <a href="#story">Story</a>
+        <a href="#me">Me</a>
+        <a href="#press">Press</a>
+        <a href="#elsewhere">Say hi</a>
+      </nav>
+      <button class="vision-toggle" type="button" aria-pressed="false" title="See what the page sees (press V)">
+        <span class="dot"></span> vision mode <kbd>V</kbd>
+      </button>
     </div>
-    <!-- End #mobile-menu-toggle -->
-    <header class="tabbed-header">
-        <div id="mobile-menu-close">
-            <span>Close</span> <i class="fa fa-times" aria-hidden="true"></i>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top:0">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Cubas de la Sagra → Milwaukee</div>
+          <h1>Hola, I'm <button class="say" type="button" aria-describedby="say-hint">Adrián<span class="say-tip" id="say-hint" role="tooltip">ah-dree-AHN</span></button>.</h1>
+          <p class="lede">
+            I grew up in a town of 6,000 outside Madrid, came to the US alone at 18 to play soccer,
+            and stayed to build AI. I like <strong>computer vision</strong>, <strong>robots that learn in simulation</strong>,
+            and getting people into rooms they didn't think they could get into.
+          </p>
+          <div class="now" data-det="status">
+            <span class="live" aria-hidden="true"></span>
+            <span>Now: AI engineer at Direct Supply · M.S. in Machine Learning at MSOE</span>
+          </div>
         </div>
-        <div class="header-content">
-            <div class="logo">
-                <h3>AM</h3>
-            </div>
-            <nav class="tab-navigation">
-                <button class="tab-btn active" data-tab="home">
-                    <i class="fa fa-home"></i>
-                    <span>Home</span>
-                </button>
-                <button class="tab-btn" data-tab="about">
-                    <i class="fa fa-user"></i>
-                    <span>About</span>
-                </button>
-                <button class="tab-btn" data-tab="experience">
-                    <i class="fa fa-briefcase"></i>
-                    <span>Experience</span>
-                </button>
-                <button class="tab-btn" data-tab="education">
-                    <i class="fa fa-graduation-cap"></i>
-                    <span>Education</span>
-                </button>
-                <button class="tab-btn" data-tab="projects">
-                    <i class="fa fa-code"></i>
-                    <span>Projects</span>
-                </button>
-                <button class="tab-btn" data-tab="awards">
-                    <i class="fa fa-trophy"></i>
-                    <span>Awards</span>
-                </button>
-                <button class="tab-btn" data-tab="skills">
-                    <i class="fa fa-cogs"></i>
-                    <span>Skills</span>
-                </button>
-                <button class="tab-btn" data-tab="contact">
-                    <i class="fa fa-envelope"></i>
-                    <span>Contact</span>
-                </button>
-            </nav>
+        <figure class="portrait" data-det="person" style="margin:0">
+          <button class="portrait-btn" type="button" aria-label="Run the detector again">
+            <img src="images/adrian.jpg" alt="Adrián smiling, in a navy sweater" width="640" height="640">
+          </button>
+          <span class="scan" aria-hidden="true"></span>
+          <figcaption class="hint">tap me</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="photos" class="reveal" aria-label="Photos">
+      <div class="wrap">
+        <div class="sec-head"><h2>Some days</h2><span class="count">scroll →</span></div>
+      </div>
+      <div class="strip" tabindex="0" aria-label="Photo strip, scroll sideways">
+          <figure class="shot" data-det="defender"><img src="images/life/raiders.jpg" alt="#33, senior year at MSOE" loading="lazy"><figcaption>#33, senior year at MSOE</figcaption></figure>
+          <figure class="shot" data-det="yc"><img src="images/life/yc.jpg" alt="Y Combinator AI Startup School, San Francisco" loading="lazy"><figcaption>Y Combinator AI Startup School, San Francisco</figcaption></figure>
+          <figure class="shot" data-det="team"><img src="images/life/nacc-champs.jpg" alt="NACC champions, back to back" loading="lazy"><figcaption>NACC champions, back to back</figcaption></figure>
+          <figure class="shot" data-det="research"><img src="images/life/rosie-check.jpg" alt="3rd at the Rosie Challenge, with Tanner" loading="lazy"><figcaption>3rd at the Rosie Challenge, with Tanner</figcaption></figure>
+          <figure class="shot" data-det="award"><img src="images/life/davis-award.jpg" alt="Thomas W. Davis Student Leadership Award" loading="lazy"><figcaption>Thomas W. Davis Student Leadership Award</figcaption></figure>
+          <figure class="shot" data-det="home"><img src="images/life/spotlight.jpg" alt="From Spain, with the flag" loading="lazy"><figcaption>From Spain, with the flag</figcaption></figure>
+          <figure class="shot" data-det="field trip"><img src="images/life/nvidia.jpg" alt="Visiting NVIDIA" loading="lazy"><figcaption>Visiting NVIDIA</figcaption></figure>
+          <figure class="shot" data-det="uif"><img src="images/life/uif.jpg" alt="University Innovation Fellows" loading="lazy"><figcaption>University Innovation Fellows</figcaption></figure>
+          <figure class="shot" data-det="award"><img src="images/life/all-american.jpg" alt="On stage as an Academic All-American" loading="lazy"><figcaption>On stage as an Academic All-American</figcaption></figure>
+          <figure class="shot" data-det="weekend"><img src="images/life/run-club.jpg" alt="Milwaukee Beasts Who Run" loading="lazy"><figcaption>Milwaukee Beasts Who Run</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="work" class="reveal">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Things I've built</h2>
+          <div class="chips" role="group" aria-label="Filter work">
+            <button class="chip" type="button" data-kind="all">all</button>
+            <button class="chip" type="button" data-kind="research">research</button>
+            <button class="chip" type="button" data-kind="product">used by people</button>
+            <button class="chip" type="button" data-kind="soccer">soccer</button>
+            <button class="chip" type="button" data-kind="tools">for fun</button>
+          </div>
         </div>
-    </header>
-    <!-- End header -->
 
-    <div class="tab-container">
-    
-    <!-- HOME TAB -->
-    <div class="tab-content active" id="home-tab">
-    <div id="lead">
-        <div id="lead-content">
-            <h1>Adrian Manchado</h1>
-            <h2>Applied AI Engineer | Machine Learning Researcher | NCAA Athlete</h2>
-            <a href="Adrian Manchado Full Resume September 2025.docx" class="btn-rounded-white">Download Resume</a>
+        <div class="grid">
+          <a class="card" data-kind="research soccer" data-det="project" href="https://arxiv.org/abs/2604.08722">
+            <div class="meta"><span>Research</span><span>2024–26</span></div>
+            <h3>My soccer team, seen by a computer</h3>
+            <p>Our coach had one camera and no budget. With my teammate Tanner, I built a pipeline that turns match video into player speed, distance, heatmaps and possession.</p>
+            <div class="result">3rd at NVIDIA's Rosie Challenge · paper on arXiv ↗</div>
+          </a>
+
+          <a class="card" data-kind="research" data-det="project" href="https://github.com/manchado53/revit-to-robot">
+            <div class="meta"><span>Research</span><span>2025–26</span></div>
+            <h3>A robot that knew the building before it opened</h3>
+            <p>I mentored eight students to turn the architects' model of MSOE's new Kern Center into a simulation, so a patrol robot could learn the halls in NVIDIA Isaac Sim first.</p>
+            <div class="result">Rosie Challenge finalist, Honorable Mention ↗</div>
+          </a>
+
+          <a class="card" data-kind="product" data-det="project" href="https://github.com/manchado53/intake-ai">
+            <div class="meta"><span>Build</span><span>2026</span></div>
+            <h3>Intake.ai</h3>
+            <p>Nursing homes guess how much residents eat. I built a camera station that measures it: a depth camera, a segmentation model and a Jetson. My brother helped build the kitchen rig.</p>
+            <div class="result">Code ↗</div>
+          </a>
+
+          <div class="card" data-kind="product" data-det="project">
+            <div class="meta"><span>Direct Supply</span><span>2025</span></div>
+            <h3>Fabrics.AI</h3>
+            <p>Designers spent hours hunting for fabric. I built visual search so they can find one by how it looks, if it's compliant and if it's in stock. By my estimate it saves 10,000+ hours a year.</p>
+          </div>
+
+          <a class="card" data-kind="product soccer" data-det="project" href="https://raider-stats.com">
+            <div class="meta"><span>Live</span><span>2023–26</span></div>
+            <h3>raider-stats.com</h3>
+            <p>What our team actually ran on. Coaches log practices, make lineups and track each player. 40+ users across three seasons.</p>
+            <div class="result">Visit ↗</div>
+          </a>
+
+          <a class="card" data-kind="product" data-det="project" href="https://all-ai-network.org">
+            <div class="meta"><span>Co-founder</span><span>2025–</span></div>
+            <h3>ALL Applied AI Network</h3>
+            <p>The MSOE AI Club gave me my start. With Ben, I'm turning it into a network of student AI chapters so other campuses get the same thing.</p>
+            <div class="result">all-ai-network.org ↗</div>
+          </a>
+
+          <div class="card" data-kind="research" data-det="project">
+            <div class="meta"><span>Research</span><span>2025–26</span></div>
+            <h3>Consequentialism</h3>
+            <p>With Dr. Jeremy Kedziora: teach an agent to ask "what if I had done something else?" and learn most from the moments where the answer changes everything.</p>
+          </div>
+
+          <a class="card" data-kind="tools" data-det="project" href="https://github.com/manchado53/fantasybot-autopilot">
+            <div class="meta"><span>For fun</span><span>2026</span></div>
+            <h3>A bot runs my fantasy team</h3>
+            <p>A scheduled Claude agent reads the news and handles my ESPN lineup, waivers and trades.</p>
+            <div class="result">Code ↗</div>
+          </a>
+
+          <a class="card" data-kind="tools" data-det="project" href="https://github.com/manchado53/github-slop-scanner">
+            <div class="meta"><span>For fun</span><span>2026</span></div>
+            <h3>GitHub Slop Scanner</h3>
+            <p>Scores a GitHub repo 0–100 for signs of low-effort, AI-generated code. Python CLI, MIT license.</p>
+            <div class="result">Code ↗</div>
+          </a>
         </div>
-        <!-- End #lead-content -->
+      </div>
+    </section>
 
-        <div id="lead-overlay"></div>
+    <section id="story" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>How I got here</h2></div>
+        <ol class="story">
+          <li><span class="yr">Before 2022</span><h4>Cubas de la Sagra</h4><p>Math competitions, a dad in construction, a mom who teaches dance, a little brother who builds things with me.</p></li>
+          <li><span class="yr">2022</span><h4>Alone, at 18</h4><p>A soccer scholarship to Cardinal Stritch in Milwaukee. First in my family at college.</p></li>
+          <li><span class="yr">2023</span><h4>The school closes</h4><p>Stritch shut down after my first year. I needed a new team, fast.</p></li>
+          <li><span class="yr">2023–26</span><h4>MSOE</h4><p>Computer science, 4.0. Captain of the soccer team. Research mentor in the AI Club.</p></li>
+          <li><span class="yr">May 2026</span><h4>The speech</h4><p>I gave the student address at commencement.</p></li>
+          <li class="next"><span class="yr">Now</span><h4>Building</h4><p>AI engineer at Direct Supply. Finishing my M.S. in Machine Learning. Next chapter soon.</p></li>
+        </ol>
 
-        <div id="lead-down">
-            <span>
-                <i class="fa fa-chevron-down" aria-hidden="true"></i>
-            </span>
+        <div class="emails">
+          <div class="big" data-count="400">400</div>
+          <p>When my college closed, I opened Excel, listed 400 colleges and emailed every soccer coach. One wrote back: Coach Rob Harrington at MSOE. I've been trying to pay that back ever since.</p>
         </div>
-        <!-- End #lead-down -->
-    </div>
-    <!-- End #lead -->
-    </div>
-    <!-- End HOME TAB -->
+      </div>
+    </section>
 
-    <!-- ABOUT TAB -->
-    <div class="tab-content" id="about-tab">
-    <div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-4">
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <div class="project-image">
-                            <img src="images/Photo resume.JPG" width="300" height="300"/>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-8">
-                <div class="col-md-12">
-                    <h2 class="heading">About Me</h2>
-                </div>
-                <div class="col-md-12">
-                    <p>
-Hi! I'm Adrian Manchado, an Applied AI Engineer and Machine Learning researcher pursuing concurrent B.S. Computer Science and M.S. Machine Learning degrees at Milwaukee School of Engineering (MSOE) with a perfect 4.0 GPA.
-<br><br>
-As an Applied AI Intern at Direct Supply, I built Fabrics.AI—a solo-designed enterprise solution that saved 10,000+ hours/year for the Design Team, serving 20+ users with 40,000+ embedded fabrics using OpenAI, AWS, and Databricks. I've also developed IoT-integrated training platforms and led volunteer initiatives connecting 100+ interns with senior care facilities.
-<br><br>
-I'm passionate about causal reinforcement learning, computer vision, and NLP. As MSOE AI Club Research Mentor, I lead projects like our Machine Learning Video Analysis System for soccer statistics using YOLO, TensorFlow, and custom CNN models. I'm also researching causal reinforcement learning to improve credit assignment in decision-making systems.
-<br><br>
-Balancing 20 hours/week as NCAA Soccer Team Captain (NACC Champions 2024!) with 10 hours/week mentoring and full-time graduate coursework has taught me discipline, time management, and leadership. I'm a UIF Stanford member, Tau Beta Pi Secretary, and NVIDIA ROSIE Supercomputer Challenge Finalist.
-<br><br>
-My mission: leverage AI and machine learning to create real-world impact—from optimizing enterprise workflows to advancing reinforcement learning research. Let's build the future together!
-                    </p>
-                </div>
-            </div>
+    <section id="me" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Off the clock</h2></div>
+        <div class="me">
+          <blockquote>
+            <p>"Life isn't something that happens to you. You write the next page."</p>
+          </blockquote>
+          <ul class="facts">
+            <li data-det="fact"><span>pitch</span>Defender, #33. Somehow scored 8 goals my senior year.</li>
+            <li data-det="fact"><span>2020</span>As a teenager I ran a small face-mask operation during COVID.</li>
+            <li data-det="fact"><span>home</span>Organized Christmas treats for 200+ families back home.</li>
+            <li data-det="fact"><span>madrid</span>Spent a Madrid summer selling tickets for a flamenco show.</li>
+            <li data-det="fact"><span>summers</span>My brother flies over in the summers and we build robots.</li>
+            <li data-det="fact"><span>teams</span>I believe innovation is a team sport. I've captained five teams.</li>
+          </ul>
         </div>
-    </div>
-</div>
-    <!-- End #about -->
-    </div>
-    <!-- End ABOUT TAB -->
+      </div>
+    </section>
 
-    <!-- EXPERIENCE TAB -->
-    <div class="tab-content" id="experience-tab">
-    <div id="experience" class="background-alt">
-        <h2 class="heading">Experience</h2>
-	    <div id="experience-timeline">
-	        <div data-date="January 2025 – Present">
-	            <h3>Direct Supply</h3>
-	            <h4>Applied AI Intern</h4>
-	            <p><strong>Fabrics.AI Platform:</strong> Solo-designed enterprise AI solution providing real-time fabric availability and pricing.</p>
-	            <ul>
-	                <li>Built React application on AWS with hourly data ingestion pipeline (S3) serving 20+ users and 40,000+ fabrics</li>
-	                <li>Implemented Selenium web scraping for automated image collection and OpenAI image embeddings for recommender system</li>
-	                <li>Leveraged ChatGPT Nano for fabric classification and created Databricks table architecture</li>
-	                <li><strong>Impact:</strong> Saved 10,000+ hours/year for Design Team, provided API for cross-platform fabric data access</li>
-	            </ul>
-	            <p><strong>Maintenance Staff Training Platform:</strong> IoT-integrated onboarding system for senior care facilities.</p>
-	            <ul>
-	                <li>Engineered React-based AWS application with interactive facility maps and real-time TELS API integration</li>
-	                <li>Deployed ESP32 IoT devices with Flask server for asset health monitoring and anomaly detection</li>
-	                <li>Connected sensor data to Fix.AI's RAG model for AI-driven troubleshooting guidance</li>
-	            </ul>
-	            <p><strong>Leadership:</strong> Intern Advisory Board Member - coordinated 5 volunteer events at 2 senior care facilities, bringing 40+ interns on-site.</p>
-	        </div>
-	        <div data-date="May 2024 – August 2024">
-	            <h3>New World Now</h3>
-	            <h4>Software Development Intern</h4>
-	            <p><strong>Event Attendance Tracking App:</strong> Full-stack refactorization enabling QR code training authorization.</p>
-	            <ul>
-	                <li>Developed endpoints, frontend logic, and database calls using Angular, C#, TypeScript, SQL - now in production</li>
-	                <li>Architected identity provider integration and designed 12 client-branded sites from single codebase</li>
-	                <li>Collaborated using Scrum framework with documented processes for team duplication</li>
-	                <li>Presented final product to nationwide clients - app now part of production catalog</li>
-	            </ul>
-	        </div>
-	        <div data-date="May 2022 – August 2023">
-	            <h3>Additional Professional Experience</h3>
-	            <h4>Various Roles</h4>
-	            <ul>
-	                <li><strong>Sales Agent</strong> - Cardamomo Flamenco, Madrid (May-Aug 2023, 40 hrs/week)</li>
-	                <li><strong>Industrial Manager</strong> - Juanjo SA (May-Aug 2022, 30 hrs/week)</li>
-	                <li><strong>IT Help Desk Assistant</strong> - Cardinal Stritch University (Feb-May 2023, 20 hrs/week)</li>
-	                <li><strong>Business Office Assistant</strong> - Cardinal Stritch University (Feb-May 2023, 20 hrs/week)</li>
-	            </ul>
-	        </div>
+    <section id="recognition" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Some nice things people gave me</h2></div>
+        <div class="awards">
+          <div>
+            <h3>School</h3>
+            <ul>
+              <li>Thomas W. Davis Student Leadership Award <small>2026</small></li>
+              <li>Commencement Class Respondent <small>2026</small></li>
+              <li>Created the course IDS 3901 as a University Innovation Fellow <small>2026</small></li>
+              <li>Dean's List, High Honors · 4.0 <small>2023–26</small></li>
+              <li>Tau Beta Pi · Chi Alpha Sigma <small>inductee</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Soccer</h3>
+            <ul>
+              <li>D3CA Region VIII Student-Athlete of the Year <small>2026</small></li>
+              <li>NACC Student-Athlete of the Year <small>2026</small></li>
+              <li>First Team Academic All-American <small>2025</small></li>
+              <li>MSOE Male Senior Scholar-Athlete of the Year <small>2026</small></li>
+              <li>Back-to-back conference titles, NCAA Tournament <small>2024 · 25</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Building</h3>
+            <ul>
+              <li>NVIDIA Rosie Supercomputer Challenge, 3rd <small>2025</small></li>
+              <li>Rosie Challenge finalist, Honorable Mention <small>2026</small></li>
+              <li>Hack4Health, 2nd place <small>2025</small></li>
+              <li>Two MICS Conference papers <small>2025 · 26</small></li>
+              <li>Y Combinator AI Startup School <small>2026</small></li>
+            </ul>
+          </div>
         </div>
-    </div>
-    <!-- End #experience -->
-    </div>
-    <!-- End EXPERIENCE TAB -->
+      </div>
+    </section>
 
-    <!-- EDUCATION TAB -->
-    <div class="tab-content" id="education-tab">
-    <div id="education">
-	<h2 class="heading">Education</h2>
-	<div class="education-block">
-		<h3>Milwaukee School of Engineering (MSOE)</h3>
-		<span class="education-date">August 2023 - December 2026</span>
-		<h4>M.S. Machine Learning | Expected December 2026</h4>
-		<h4>B.S. Computer Science | Expected May 2026 | GPA: 4.0</h4>
-		<p>
-		    <strong>Leadership & Involvement:</strong>
-		    <ul>
-		        <li><strong>NCAA Soccer Team Captain</strong> - 20 hrs/week, NACC Champions 2024, NCAA Tournament Participant</li>
-		        <li><strong>AI Club Research Mentor</strong> - Leading computer vision and RL research projects (10 hrs/week)</li>
-		        <li><strong>UIF Stanford Member</strong> - Entrepreneurship focused (5 hrs/week)</li>
-		        <li><strong>Tau Beta Pi Secretary</strong> - Engineering Honor Society (3 hrs/week)</li>
-		        <li><strong>Former Treasurer</strong> - Competitive Programming Club (2024)</li>
-		    </ul>
-		    <strong>Honors:</strong> 6x High Honors Dean's List, Top University in the Midwest
-		</p>
-	</div>
-        <!-- End .education-block -->
-	<div class="education-block">
-	    <h3>Cardinal Stritch University</h3>
-	    <span class="education-date">Aug 2022 - May 2023</span>
-	    <h4>Computer Science Coursework | GPA: 4.0</h4>
-	    <p>
-	        <li>NCAA Men's Soccer Varsity Athlete</li>
-	        <li>Dean's Honor List (2x)</li>
-	    </p>
-	</div>
-        <!-- End .education-block -->
-        <div class="education-block">
-            <h3>Colegio el Caton, Spain</h3>
-            <span class="education-date">Sept 2016 - May 2022</span>
-            <h4>High School Diploma | GPA: 3.83</h4>
-            <p>
-                <li><strong>Valedictorian</strong> - Top of graduating class</li>
-            </p>
-        </div>
-        <!-- End .education-block -->
-    </div>
-    <!-- End #education -->
-    </div>
-    <!-- End EDUCATION TAB -->
-
-    <!-- PROJECTS TAB -->
-    <div class="tab-content" id="projects-tab">
-    <div id="projects" class="background-alt">
-        <h2 class="heading">Research & Projects</h2>
-        <div class="container">
-            <div class="row">
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/RaidersImage.png" width="250" height="350"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Machine Learning Video Analysis System</h3>
-                        <p><strong>AI Club Research Project:</strong> Computer vision system for soccer game statistics tracking</p>
-			    <ul>
-			        <li>Utilized <strong>YOLO + OpenCV</strong> for player detection with K-means clustering for team assignment</li>
-			        <li>Built custom <strong>TensorFlow/Keras CNN</strong> detecting 12 field points with high precision</li>
-			        <li>Designed geometric algorithms for 2D field mapping and ball detection via frame normalization</li>
-			        <li>Generated labeled dataset with augmentation (shift, crop, zoom) for model training</li>
-			        <li>Tracks possession %, chances, attacking heatmaps automatically from video input</li>
-			    </ul>
-			    <p><strong>Result:</strong> Production system delivering actionable insights to coaches and players</p>
-                    </div>
-                </div>
-                
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/project.jpg" width="250" height="350"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Causal Reinforcement Learning Research</h3>
-                        <p><strong>Graduate Research:</strong> Advancing credit assignment in sequential decision-making</p>
-			    <ul>
-			        <li>Investigating RL with <strong>causal reasoning</strong> using Structural Causal Models (SCMs)</li>
-			        <li>Developing <strong>counterfactual credit assignment (CCA)</strong> beyond temporal difference learning</li>
-			        <li>Exploring causal off-policy evaluation and counterfactual policy optimization</li>
-			        <li>Testing in gridworlds, bandits, and healthcare decision simulations</li>
-			        <li>Goal: Enhance interpretability and quantify causal impact of individual actions</li>
-			    </ul>
-			    <p><strong>Impact:</strong> Improving AI decision-making transparency and policy evaluation</p>
-                    </div>
-                </div>
-
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/HacksGiving Poster.png" width="250" height="350"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Discovery World AI Chatbot</h3>
-                        <p><strong>MSOE Hackathon Winner:</strong> Multilingual AI exhibit guide (Team of 5)</p>
-			    <ul>
-			        <li>React frontend with <strong>FastAPI</strong> backend for real-time communication</li>
-			        <li>Integrated <strong>Llama</strong> for text generation, <strong>Whisper</strong> for speech-to-text</li>
-			        <li>OpenAI Text-to-Speech for audio responses with multilingual support</li>
-			        <li>Dynamic difficulty adjustment based on user selection</li>
-			    </ul>
-			    <p><strong>Result:</strong> Fully functioning multilingual chatbot enhancing museum visitor experience</p>
-                    </div>
-                </div>
-
-		<div class="project shadow-large">
-		    <div class="project-image">
-		        <img src="images/PortfolioRaiders.png" width="250" height="350"/>
-		    </div>
-		    <div class="project-info">
-		        <h3>Soccer Practice Generator & Stats Tracker</h3>
-		        <p><strong>Live Production Website:</strong> Team of 6 | <a href="https://raider-stats.com" target="_blank">raider-stats.com</a></p>
-			<ul>
-			    <li>React + Python API + PostgreSQL full-stack architecture</li>
-			    <li>Deployed on <strong>AWS (Amplify + Lambda)</strong> with secure login system</li>
-			    <li>Generates practice teams and tracks player performance statistics</li>
-			    <li>Used daily by MSOE Men's Soccer Team coaches and players</li>
-			</ul>
-			<p><strong>Result:</strong> Production app supporting daily operations and performance tracking</p>
-		    </div>
-		</div>
-
-                <div class="project shadow-large">
-                    <div class="project-image">
-                        <img src="images/HacksGiving Poster.png" width="250" height="250"/>
-                    </div>
-                    <div class="project-info">
-                        <h3>Autism Screening AI - Next-Step Clinic</h3>
-			<ul>
-			    <li>React interface with FastAPI backend and SQL database</li>
-			    <li>OpenAI integration for patient-resource matching with encrypted transmission</li>
-			    <li>Embedded system finding best-fit resources based on patient profiles</li>
-			</ul>
-			<p><strong>Result:</strong> Optimized clinic workflow and improved patient satisfaction</p>
-                        <a href="https://gitlab.com/harwoodl/hacksgiving-2023.git" target="_blank">View Code</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End #projects -->
-    </div>
-    <!-- End PROJECTS TAB -->
-
-    <!-- AWARDS TAB -->
-    <div class="tab-content" id="awards-tab">
-    <div id="awards">
-        <h2 class="heading">Awards & Achievements</h2>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="award-block">
-                        <h3>🏆 NVIDIA ROSIE Supercomputer Challenge - Finalist</h3>
-                        <p>Selected as finalist for advanced AI/ML research proposal using NVIDIA's supercomputing resources</p>
-                    </div>
-                    <div class="award-block">
-                        <h3>⚽ NACC Conference Champions 2024 & NCAA Tournament Participant</h3>
-                        <p>MSOE Men's Soccer - First championship in 10 years as Team Captain</p>
-                    </div>
-                    <div class="award-block">
-                        <h3>🎓 6x High Honors Dean's List</h3>
-                        <p>Maintained perfect 4.0 GPA while balancing 20 hrs/week NCAA athletics and leadership roles</p>
-                    </div>
-                    <div class="award-block">
-                        <h3>💻 4th & 5th Place - MICS Programming Competition</h3>
-                        <p>Midwest Instruction and Computing Symposium competitive programming achievements</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End #awards -->
-    </div>
-    <!-- End AWARDS TAB -->
-
-    <!-- SKILLS TAB -->
-    <div class="tab-content" id="skills-tab">
-    <div id="skills">
-        <h2 class="heading">Technical Skills</h2>
-        <ul>
-            <li>TensorFlow</li>
-            <li>Keras</li>
-            <li>YOLO</li>
-            <li>OpenCV</li>
-            <li>PyTorch</li>
-            <li>Reinforcement Learning</li>
-            <li>Computer Vision</li>
-            <li>NLP</li>
-            <li>LangChain</li>
-            <li>RAG</li>
-            <li>CNN</li>
-            <li>LLM as Judge</li>
-            <li>Python</li>
-            <li>C++</li>
-            <li>C#</li>
-            <li>Java</li>
-            <li>JavaScript/TypeScript</li>
-            <li>React</li>
-            <li>Angular</li>
-            <li>FastAPI</li>
-            <li>Node.js</li>
-            <li>Flask</li>
-            <li>AWS (S3, Lambda, Amplify)</li>
-            <li>Terraform</li>
-            <li>Databricks</li>
-            <li>Docker</li>
-            <li>PostgreSQL</li>
-            <li>MongoDB</li>
-            <li>Firebase</li>
-            <li>Pandas</li>
-            <li>NumPy</li>
-            <li>Scikit-learn</li>
-            <li>Matplotlib</li>
-            <li>Seaborn</li>
-            <li>Selenium</li>
-            <li>Git/GitHub/GitLab</li>
-            <li>Scrum/Agile</li>
-            <li>IoT (ESP32)</li>
-            <li>Data Structures & Algorithms</li>
-            <li>Statistical Testing</li>
-            <li>Spanish Fluency</li>
+    <section id="press" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Written about me</h2></div>
+        <ul class="press">
+          <li><a href="https://arxiv.org/abs/2604.08722" data-det="article"><span class="src">arXiv</span><h3>AI-Driven Soccer Analysis Using Computer Vision</h3><span class="when">Apr 2026</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/alderman-manchado-named-diiica-region-viii-student-athletes-of-the-year" data-det="article"><span class="src">MSOE</span><h3>Alderman, Manchado named D3CA Region VIII Student-Athletes of the Year</h3><span class="when">Aug 2026</span></a></li>
+          <li><a href="https://naccsports.org/news/2026/8/25/awards-msoes-manchado-named-g-steven-larson-nacc-student-athlete-of-the-year.aspx" data-det="article"><span class="src">NACC</span><h3>Manchado named G. Steven Larson NACC Student-Athlete of the Year</h3><span class="when">Aug 2026</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/seniors-recognized-at-annual-student-awards-celebration" data-det="article"><span class="src">MSOE</span><h3>Seniors recognized at annual Student Awards Celebration</h3><span class="when">May 2026</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/spring-commencement-is-may-16-at-msoe" data-det="article"><span class="src">MSOE</span><h3>Spring commencement is May 16 at MSOE</h3><span class="when">May 2026</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/ai-breakthroughs-and-bold-ideas-shine-at-msoe-s-largest-ever-rosie-supercomputer-super-challenge" data-det="article"><span class="src">MSOE</span><h3>AI breakthroughs and bold ideas shine at MSOE's largest-ever Rosie challenge</h3><span class="when">Apr 2026</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/university-innovation-fellows-create-positive-impact-on-campus/" data-det="article"><span class="src">MSOE</span><h3>University Innovation Fellows create positive impact on campus</h3><span class="when">Apr 2026</span></a></li>
+          <li><a href="https://msoeraiders.com/news/2026/4/6/mens-soccer-manchado-and-papazoglou-awarded-nacc-far-award.aspx" data-det="article"><span class="src">Raiders</span><h3>Manchado and Papazoglou awarded NACC FAR Award</h3><span class="when">Apr 2026</span></a></li>
+          <li><a href="https://msoeraiders.com/news/2025/12/16/mens-soccer-manchado-named-csc-first-team-academic-all-american.aspx" data-det="article"><span class="src">Raiders</span><h3>Manchado named CSC First Team Academic All-American</h3><span class="when">Dec 2025</span></a></li>
+          <li><a href="https://msoeraiders.com/news/2025/12/18/mens-soccer-manchado-and-cellio-earn-scholar-honors-by-united-soccer-coaches.aspx" data-det="article"><span class="src">Raiders</span><h3>Manchado and Cellio earn scholar honors from United Soccer Coaches</h3><span class="when">Dec 2025</span></a></li>
+          <li><a href="https://msoeraiders.com/news/2025/10/1/mens-soccer-manchado-nets-two-in-shutout-over-sabres.aspx" data-det="article"><span class="src">Raiders</span><h3>Manchado nets two in shutout over Sabres</h3><span class="when">Oct 2025</span></a></li>
+          <li><a href="https://www.msoe.edu/about-msoe/news/details/rosie-supercomputer-super-challenge-winners-demonstrate-computing-prowess" data-det="article"><span class="src">MSOE</span><h3>Rosie Supercomputer Super Challenge winners demonstrate computing prowess</h3><span class="when">Apr 2025</span></a></li>
         </ul>
-    </div>
-    <!-- End #skills -->
-    </div>
-    <!-- End SKILLS TAB -->
+      </div>
+    </section>
 
-    <!-- CONTACT TAB -->
-    <div class="tab-content" id="contact-tab">
-    <div id="contact">
-        <h2>Get In Touch</h2>
-        <div id="contact-text">
-            <p>I'm actively seeking opportunities in Applied AI, Machine Learning, and Full-Stack Development!</p>
-            <p>Whether you're interested in research collaboration, internship opportunities, or just want to connect—I'd love to hear from you.</p>
+    <section id="elsewhere" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>Say hi</h2></div>
+        <p class="sayhi">I've sent hundreds of cold emails. Happy to get one.</p>
+        <div class="links">
+          <a href="mailto:adrimanca12@gmail.com" data-det="link">Email <span>→</span></a>
+          <a href="https://www.linkedin.com/in/adrian-manchado/" data-det="link">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/manchado53" data-det="link">GitHub <span>↗</span></a>
+          <a href="https://x.com/manchado__53" data-det="link">X <span>↗</span></a>
         </div>
-        <div class="contact-info">
-            <p><i class="fa fa-envelope"></i> <strong>Email:</strong> adrimanca12@gmail.com</p>
-            <p><i class="fa fa-phone"></i> <strong>Phone:</strong> (414) 200-1559</p>
-            <p><i class="fa fa-map-marker"></i> <strong>Location:</strong> Milwaukee, WI</p>
-        </div>
-    </div>
-    <!-- End #contact -->
-    
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-5 copyright">
-                    <p>
-                        Copyright &copy; <span id="current-year">2025</span> Adrian Manchado
-                    </p>
-                </div>
-                <div class="col-sm-2 top">
-                    <span id="to-top">
-                        <i class="fa fa-chevron-up" aria-hidden="true"></i>
-                    </span>
-                </div>
-                <div class="col-sm-5 social">
-                    <ul>
-                        <li>
-                            <a href="https://github.com/manchado53" target="_blank"><i class="fa fa-github" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/adrian-manchado/" target="_blank"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-                        </li>
-                        <li>
-                            <a href="https://twitter.com/AdrianManchado3" target="_blank"><i class="fa fa-twitter" aria-hidden="true"></i></a>
-                        </li>
-                
-			<li>   
-			    <a href="mailto: adrimanca12@gmail.com" target="_blank"><i class="fa fa-envelope" aria-hidden="true"></i></a>
-			</li>	
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <!-- End footer -->
-    
-    </div>
-    <!-- End CONTACT TAB -->
-    
-    </div>
-    <!-- End tab-container -->
+      </div>
+    </section>
+  </main>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script src="js/scripts.min.js"></script>
-    <script src="js/tabbed-navigation.js"></script>
-    <script src="js/soccer-game.js"></script>
-    <script src="js/modern-animations.js"></script>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Adrián Manchado · made by hand in Milwaukee</span>
+      <span>Press V to see what the page sees.</span>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
 </body>
-
 </html>
