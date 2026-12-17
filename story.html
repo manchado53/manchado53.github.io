@@ -9,10 +9,12 @@
   <meta property="og:description" content="From a town of 6,000 outside Madrid to Milwaukee: how Adrián Manchado got here.">
   <meta property="og:image" content="https://manchado53.github.io/images/adrian.jpg">
   <meta property="og:type" content="website">
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -39,14 +41,26 @@
       <div class="wrap">
         <div class="eyebrow">Story</div>
         <h1 class="page-title">How I got here</h1>
-        <p class="lede">A town outside Madrid, a soccer scholarship, a school that closed, and 400 emails. The long version, with pictures.</p>
-        <svg class="route" viewBox="0 0 1000 170" aria-label="From Cubas de la Sagra, Spain, to Milwaukee, USA">
-          <path class="dash" d="M930 120 C 760 10, 300 10, 80 110"/>
-          <circle class="dot" cx="930" cy="120" r="7"/><circle class="dot" cx="80" cy="110" r="7"/>
-          <text x="800" y="160">Cubas de la Sagra</text>
-          <text x="30" y="155">Milwaukee</text>
-          <text class="sea" x="440" y="70">A T L A N T I C · 6,900 km</text>
-        </svg>
+        <p class="lede">A village in Salamanca, a town outside Madrid, a bad knee, a soccer scholarship, a school that closed, and 400 emails. The long version, with pictures.</p>
+        <div class="route-wrap" id="route">
+          <svg class="route" viewBox="0 0 1000 220" role="img" aria-label="A dotted flight line from Cubas de la Sagra, Spain, across the Atlantic to Milwaukee, USA">
+            <defs><mask id="rt-mask"><path class="rt-draw" d="M900 150 C 760 20, 300 20, 110 140" pathLength="1"/></mask></defs>
+            <path class="rt-ghost" d="M900 150 C 760 20, 300 20, 110 140"/>
+            <path class="dash" d="M900 150 C 760 20, 300 20, 110 140" mask="url(#rt-mask)"/>
+            <circle class="dot small" cx="858" cy="118" r="4.5"/>
+            <text class="tiny" x="800" y="100">El Sahugo · abuelos</text>
+            <circle class="dot" cx="900" cy="150" r="7"/><circle class="dot" cx="110" cy="140" r="7"/>
+            <circle class="ping" cx="110" cy="140" r="7"/>
+            <text x="842" y="200">Cubas de la Sagra</text>
+            <text x="58" y="200">Milwaukee</text>
+            <text class="sea" x="420" y="110">A T L A N T I C · 6,900 km</text>
+            <g class="plane"><path d="M13 0 L-4 -3 L-9 -13 L-13 -13 L-9 -3 L-15 -3 L-18 -7 L-21 -7 L-19 0 L-21 7 L-18 7 L-15 3 L-9 3 L-13 13 L-9 13 L-4 3 Z"/>
+              <animateMotion id="fly" dur="3.2s" begin="indefinite" fill="freeze" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1" path="M900 150 C 760 20, 300 20, 110 140"/></g>
+          </svg>
+          <figure class="stop from"><img src="images/me/kid-ball.jpg" alt="Adrián as a kid with a ball, in Spain"><figcaption>me, before</figcaption></figure>
+          <figure class="stop to"><img src="images/life/spotlight.jpg" alt="Adrián in his first years in the US"><figcaption>2022: day one</figcaption></figure>
+          <button class="replay" type="button">fly it again ↻</button>
+        </div>
       </div>
     </section>
 
@@ -55,21 +69,50 @@
 
         <article class="chap reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 1 · before 2022</div>
-            <h3>Cubas de la Sagra</h3>
-            <p>A town of about 6,000 people south of Madrid. My dad works in construction, my mom teaches dance, and my little brother Rodrigo is now studying computer engineering.</p>
-            <p>I did math competitions, played soccer every day, and started small things: during COVID I ran a little <b>face-mask operation</b>, and one Christmas we got treats to <b>200+ families</b> in town.</p>
-            <p class="aside">nobody in my family had gone to college yet.</p>
+            <div class="chap-num">ch. 1 · roots</div>
+            <h3>El Sahugo</h3>
+            <p>My family comes from <b>El Sahugo</b>, a tiny village in Salamanca. My grandparents were <b>taxi drivers</b>.</p>
+            <p>The village has a tradition I love: the whole town lifts a <b>giant tree trunk</b> straight up, by hand, with ropes and long wooden poles. No cranes. Everyone in the same shirt, everyone pulling.</p>
+            <p class="aside">pretty much how I think teams should work.</p>
           </div>
-          <div class="pile two">
-            <figure class="snap p1 red-tape"><img src="images/life/spotlight.jpg" alt="Adrián holding the Spanish flag" loading="lazy"><figcaption>¡de España!</figcaption></figure>
-            <figure class="snap p2"><img src="images/life/run-club.jpg" alt="Adrián with the Milwaukee Beasts Who Run club" loading="lazy"><figcaption>still running, now in Milwaukee</figcaption></figure>
+          <div class="pile">
+            <figure class="snap p1 red-tape"><img src="images/me/mayo-lift.jpg" alt="Villagers in El Sahugo lifting a giant tree trunk with ropes and wooden poles" loading="lazy"><figcaption>everyone pulls</figcaption></figure>
+            <figure class="snap p2"><img src="images/me/sahugo.jpg" alt="The village of El Sahugo in matching shirts in front of the raised tree" loading="lazy"><figcaption>El Sahugo, after</figcaption></figure>
+            <figure class="snap p3"><img src="images/me/family.jpg" alt="Adrián with his dad, brother and mom" loading="lazy"><figcaption>my people</figcaption></figure>
           </div>
         </article>
 
         <article class="chap flip reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 2 · 2022</div>
+            <div class="chap-num">ch. 2 · before 2022</div>
+            <h3>Cubas de la Sagra</h3>
+            <p>I grew up in a town of about 6,000 people south of Madrid. My dad works in construction, my mom teaches dance, and my little brother Rodrigo is now studying computer engineering.</p>
+            <p>I did math competitions and played soccer every day. Later I scored an <b>800 on the SAT math section</b>, the 99th percentile. During COVID I ran a little <b>face-mask operation</b>, and one Christmas we got treats to <b>200+ families</b> in town.</p>
+            <p class="aside">nobody in my family had gone to college yet.</p>
+          </div>
+          <div class="pile">
+            <figure class="snap p1 red-tape"><img src="images/me/kid-trophies.jpg" alt="Young Adrián holding two soccer trophies" loading="lazy"><figcaption>two trophies, one kid</figcaption></figure>
+            <figure class="snap p2"><img src="images/me/kid-bernabeu.jpg" alt="Young Adrián outside the Bernabéu stadium in a Real Madrid shirt" loading="lazy"><figcaption>at the Bernabéu</figcaption></figure>
+            <figure class="snap p3"><img src="images/me/kid-ball.jpg" alt="Young Adrián with his foot on a soccer ball" loading="lazy"><figcaption>always a ball</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="chap reveal">
+          <div class="chap-text">
+            <div class="chap-num">ch. 3 · age 14</div>
+            <h3>Almost quit</h3>
+            <p>At 14 I <b>tore my meniscus</b> apart and needed knee surgery. My leg was wrapped up from ankle to thigh, and I was about to quit soccer.</p>
+            <p>I didn't quit. A few years later, soccer paid for my college.</p>
+            <p class="aside">good thing I didn't quit.</p>
+          </div>
+          <div class="pile two">
+            <figure class="snap p1 red-tape"><img src="images/me/knee-surgery.jpg" alt="Adrián after knee surgery, leg in a cast, with his family" loading="lazy"><figcaption>after surgery, with the family</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="chap flip reveal">
+          <div class="chap-text">
+            <div class="chap-num">ch. 4 · 2022</div>
             <h3>Alone, at 18</h3>
             <p>A soccer scholarship took me to <b>Cardinal Stritch University</b> in Milwaukee. New country, new language every day, first in my family at college.</p>
             <p>I started all 21 games as a freshman, had 1 goal and 5 assists, we made the <b>NAIA national tournament</b>, and I was named the team's Player of the Year.</p>
@@ -85,36 +128,40 @@
 
         <article class="chap reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 3 · 2023</div>
+            <div class="chap-num">ch. 5 · 2023</div>
             <h3>The school closes</h3>
             <p>After my first year, Stritch shut down. No school, no team, and a few weeks to find both.</p>
             <p>So I opened Excel, listed <b>400 colleges</b>, and emailed every soccer coach. One wrote back: <b>Coach Rob Harrington</b> at the Milwaukee School of Engineering.</p>
+            <p>That summer, back in Madrid, I worked my first job: at a <b>flamenco show</b>.</p>
             <p class="aside">I've been trying to pay that one back ever since.</p>
           </div>
+          <div class="stack">
           <div class="emails" style="margin:0">
             <div class="big" data-count="400">400</div>
             <p>emails. One yes.</p>
+          </div>
+          <figure class="snap red-tape stack-snap"><img src="images/me/flamenco.jpg" alt="Adrián in his Flamenco Madrid work shirt, thumbs up" loading="lazy"><figcaption>first job, Flamenco Madrid</figcaption></figure>
           </div>
         </article>
 
         <article class="chap flip reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 4 · 2023–2025</div>
+            <div class="chap-num">ch. 6 · 2023–2025</div>
             <h3>Raider #33</h3>
             <p>A defender who liked to go forward. At MSOE I was a <b>captain</b>, we won <b>back-to-back NACC titles</b> and went to the <b>NCAA tournament</b> in 2024 and 2025.</p>
             <p>My senior year I started all 23 games and the backline kept 10 clean sheets. Off the field: <b>First Team Academic All-American</b>, D3CA Region VIII Student-Athlete of the Year, and NACC Student-Athlete of the Year.</p>
             <p>I also built <a href="https://raider-stats.com">raider-stats.com</a> with my teammate Jonny, so our coaches could log practices and pick lineups.</p>
           </div>
           <div class="pile">
-            <figure class="snap p1 red-tape"><img src="images/life/raiders.jpg" alt="Adrián playing for MSOE, number 33" loading="lazy"><figcaption>#33</figcaption></figure>
-            <figure class="snap p2"><img src="images/life/nacc-champs.jpg" alt="MSOE men's soccer celebrating the NACC title" loading="lazy"><figcaption>champs, again</figcaption></figure>
+            <figure class="snap p1 red-tape"><img src="images/me/celebrate-33.jpg" alt="Adrián, number 33, celebrating with his MSOE teammates" loading="lazy"><figcaption>#33</figcaption></figure>
+            <figure class="snap p2"><img src="images/me/trophy-flag.jpg" alt="MSOE men's soccer lifting the NACC trophy with a Spanish flag" loading="lazy"><figcaption>champs, again</figcaption></figure>
             <figure class="snap p3"><img src="images/life/all-american.jpg" alt="Adrián on stage as an Academic All-American" loading="lazy"><figcaption>All-American</figcaption></figure>
           </div>
         </article>
 
         <article class="chap reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 5 · 2023–2026</div>
+            <div class="chap-num">ch. 7 · 2023–2026</div>
             <h3>Then AI happened</h3>
             <p>I joined the MSOE AI Club in September 2023 and became a research mentor, leading 8–9 students at a time. Most of them were my teammates.</p>
             <p>Our coach had one camera and no budget, so we taught a computer to watch our games. That project took <b>3rd at NVIDIA's Rosie Challenge</b> ($2K and an RTX 5090) and became a <a href="https://arxiv.org/abs/2604.08722">paper on arXiv</a>.</p>
@@ -129,22 +176,22 @@
 
         <article class="chap flip reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 6 · 2025–2026</div>
+            <div class="chap-num">ch. 8 · 2025–2026</div>
             <h3>Getting people into rooms</h3>
             <p>I became a <b>Stanford University Innovation Fellow</b>, spoke at the global UIF summit in the Netherlands, and helped create a new MSOE course, <b>IDS 3901</b>, where students from different majors build together.</p>
-            <p>I was corresponding secretary of Tau Beta Pi and founded the Undergraduate Research Club. NVIDIA gave me five VIP passes to GTC, so I brought four more students.</p>
+            <p>I was corresponding secretary of <b>Tau Beta Pi</b>, where we ran events like a Milwaukee networking night, and founded the Undergraduate Research Club. I cold-emailed my way into NVIDIA GTC and brought four student leaders with me (<a href="#rooms">how</a>).</p>
             <p>At graduation I got the <b>Thomas W. Davis Student Leadership Award</b>: one student out of about 2,800.</p>
           </div>
           <div class="pile">
             <figure class="snap p1"><img src="images/life/uif.jpg" alt="Adrián with the University Innovation Fellows" loading="lazy"><figcaption>UIF crew</figcaption></figure>
             <figure class="snap p2 red-tape"><img src="images/life/davis-award.jpg" alt="Adrián receiving the Thomas W. Davis award" loading="lazy"><figcaption>the Davis award</figcaption></figure>
-            <figure class="snap p3"><img src="images/press/d3ca-adrian.jpg" alt="Adrián's MSOE athletics portrait" loading="lazy"><figcaption>picture day</figcaption></figure>
+            <figure class="snap p3"><img src="images/me/tbp-night.jpg" alt="Tau Beta Pi Milwaukee Networking Night group photo" loading="lazy"><figcaption>TBP networking night</figcaption></figure>
           </div>
         </article>
 
         <article class="chap reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 7 · May 16, 2026</div>
+            <div class="chap-num">ch. 9 · May 16, 2026</div>
             <h3>The speech</h3>
             <p>I graduated with a B.S. in Computer Science, a 4.0 and High Honors, and gave the student address at commencement to about 550 graduates and their families.</p>
           </div>
@@ -159,7 +206,7 @@
 
         <article class="chap flip reveal">
           <div class="chap-text">
-            <div class="chap-num">ch. 8 · now</div>
+            <div class="chap-num">ch. 10 · now</div>
             <h3>Building</h3>
             <p>AI engineer at Direct Supply. Finishing my <b>M.S. in Machine Learning</b> at MSOE. Co-founding the <a href="all.html">ALL Applied AI Network</a>, so every student at every school gets to build real things with AI.</p>
             <p>In July I went to <b>Y Combinator's AI Startup School</b> in San Francisco. The next chapter starts soon.</p>
@@ -173,6 +220,36 @@
       </div>
     </section>
 
+    <section id="rooms" class="reveal">
+      <div class="wrap">
+        <div class="sec-head"><h2>How a cold email gets you in the room</h2><span class="count">three times it worked</span></div>
+        <div class="rooms">
+          <article class="room">
+            <div class="ticket" aria-hidden="true"><span>400</span><small>emails</small></div>
+            <div class="chap-num">2023 · a new team</div>
+            <h3>400 coaches</h3>
+            <p>My college closed. I put 400 schools in a spreadsheet and wrote to every soccer coach. Coach Harrington at MSOE wrote back. One reply changed everything.</p>
+          </article>
+          <article class="room">
+            <div class="ticket" aria-hidden="true"><span>5</span><small>VIP passes</small></div>
+            <figure class="snap"><img src="images/me/gtc-keynote.jpg" alt="Adrián and the student leaders he brought, in their seats for the GTC keynote" loading="lazy"><figcaption>our seats for the keynote</figcaption></figure>
+            <div class="chap-num">2026 · NVIDIA GTC</div>
+            <h3>Front row for Jensen</h3>
+            <p>After our soccer project placed at the Rosie Challenge, I cold-emailed NVIDIA's software leadership. They sent <b>five VIP passes</b>, with front seats for Jensen Huang's keynote.</p>
+            <p>I didn't go alone. I brought <b>two AI club presidents and two board members</b>. There I met <b>Chris Malachowsky</b>, NVIDIA's co-founder, and Travis Oliphant, who created NumPy. GTC is where the idea of taking our club to every campus got real. That became the <a href="all.html">ALL network</a>.</p>
+          </article>
+          <article class="room">
+            <figure class="snap red-tape"><img src="images/life/yc.jpg" alt="Adrián at Y Combinator AI Startup School" loading="lazy"><figcaption>Chase Center, SF</figcaption></figure>
+            <div class="chap-num">July 2026 · San Francisco</div>
+            <h3>YC AI Startup School</h3>
+            <p>More than <b>30,000 people from 120+ countries</b> applied. My co-founder Ben referred me, and I got in. Two days at the Chase Center: Jensen Huang, Sam Altman, Patrick Collison, Chelsea Finn and more. I took notes on every talk.</p>
+            <p>I turned it into a ten-day trip: I visited NVIDIA and Figure AI, set up calls with people I'd only emailed, and onboarded the network's first outside chapter while I was there.</p>
+            <p class="aside">most of what I learned came from the hallways, not the stage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="me" class="reveal">
       <div class="wrap">
         <div class="sec-head"><h2>Off the clock</h2></div>
@@ -181,12 +258,12 @@
             <p>"Life isn't something that happens to you. You write the next page."</p>
           </blockquote>
           <ul class="facts">
-            <li data-note="true story"><span>languages</span>Spanish at home, English everywhere else.</li>
-            <li data-note="true story"><span>summers</span>My brother flies over and we build robots.</li>
-            <li data-note="true story"><span>madrid</span>Spent a summer selling tickets for a flamenco show.</li>
-            <li data-note="true story"><span>hackathons</span>2nd at Hack4Health for explaining radiology reports in plain words. Three Hacksgivings building for Milwaukee nonprofits.</li>
-            <li data-note="true story"><span>fantasy</span>A bot I wrote runs my fantasy football team.</li>
-            <li data-note="true story"><span>teams</span>Innovation is a team sport. I've captained five of them.</li>
+            <li><span>languages</span>Spanish at home, English everywhere else.</li>
+            <li><span>summers</span>My brother flies over and we build robots.</li>
+            <li><span>madrid</span>Spent a summer selling tickets for a flamenco show.</li>
+            <li><span>hackathons</span>2nd at Hack4Health for explaining radiology reports in plain words. Three Hacksgivings building for Milwaukee nonprofits.</li>
+            <li><span>fantasy</span>A bot I wrote runs my fantasy football team.</li>
+            <li><span>teams</span>Innovation is a team sport. I've captained five of them.</li>
           </ul>
         </div>
       </div>
@@ -198,10 +275,10 @@
         <div class="sec-head"><h2>Say hi</h2></div>
         <p class="sayhi">I've sent hundreds of cold emails. Happy to get one.</p>
         <div class="links">
-          <a href="mailto:adrimanca12@gmail.com" data-note="say hi">Email <span>→</span></a>
-          <a href="https://www.linkedin.com/in/adrian-manchado/" data-note="say hi">LinkedIn <span>↗</span></a>
-          <a href="https://github.com/manchado53" data-note="say hi">GitHub <span>↗</span></a>
-          <a href="https://x.com/manchado__53" data-note="say hi">X <span>↗</span></a>
+          <a href="mailto:adrimanca12@gmail.com">Email <span>→</span></a>
+          <a href="https://www.linkedin.com/in/adrian-manchado/">LinkedIn <span>↗</span></a>
+          <a href="https://github.com/manchado53">GitHub <span>↗</span></a>
+          <a href="https://x.com/manchado__53">X <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -210,6 +287,14 @@
 
   <footer>
     <div class="wrap">
+      <nav class="social" aria-label="Find me elsewhere">
+        <a href="https://www.linkedin.com/in/adrian-manchado/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://github.com/manchado53" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg></a>
+        <a href="https://www.youtube.com/@adrianmanchado4158" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+        <a href="https://x.com/manchado__53" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg></a>
+        <a href="https://all-ai-network.org" aria-label="ALL Applied AI Network" title="ALL Applied AI Network" class="txt">ALL</a>
+        <a href="mailto:adrimanca12@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.2L21.6 6H2.4L12 12.2zm0 2.3L2 8v10h20V8l-10 6.5z"/></svg></a>
+      </nav>
       <span>© <span id="year">2026</span> Adrián Manchado · made by hand in Milwaukee</span>
       <span>✎ Press N to see my notes.</span>
     </div>

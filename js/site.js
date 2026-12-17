@@ -251,3 +251,23 @@
   lb.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
 })();
+
+/* story route: draw the line, fly the plane, land the photos */
+(function () {
+  var w = document.getElementById('route');
+  if (!w) return;
+  var fly = w.querySelector('#fly'), btn = w.querySelector('.replay'), t;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go() {
+    if (still) { w.classList.add('go', 'landed'); return; }
+    w.classList.remove('go', 'landed'); void w.offsetWidth; clearTimeout(t);
+    w.classList.add('go');
+    if (fly && fly.beginElement) fly.beginElement();
+    t = setTimeout(function () { w.classList.add('landed'); }, 3200);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: .4 });
+    io.observe(w);
+  } else go();
+  if (btn) btn.addEventListener('click', go);
+})();
